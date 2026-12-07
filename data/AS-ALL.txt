@@ -83,6 +83,13 @@ contact: 資訊服務處服務台 02-2789-8855
 
 
 category: 全院共用服務-網路資訊
+title: GWS電子郵件及硬碟服務
+context: 為提供本院同仁一個更便利的電子郵件暨雲端硬碟服務，自114年3月20日起，逐步將本院SSO Gate帳號導入GWS電子郵件暨雲端硬碟服務。業務帳號及既有退休人員帳號將於第二階段導入。1.帳號申請：本服務依中央研究院電子郵件服務規範 (https://www.sinica.edu.tw/CP/382) 提供服務。1.1個人帳號 –本院同仁於完成人事報到程序且到職日生效後，自動取得與本院SSO帳號名稱一致之GWS電子郵件暨雲端硬碟服務帳號。申請帳號後2小時洽詢各單位資訊室管理者完成綁定FIDO驗證，方能登入使用。 離職後無法使用本服務，正編退休人員請改用@alum服務。1.2業務帳號 -請於本院電子表單整合平台，填寫電子郵件業務帳號申請表。2.登入、驗證及使用2.1個人帳號 – 登入驗證方式與本院入口網（https://eip.apps.sinica.edu.tw）相同快速登入網址如下：Mail：https://mail.sinica.edu.twDrive：https://drive.sinica.edu.tw2.2業務帳號 – 登入時使用本院配發之完整email地址（USERID@as.edu.tw）作為帳號及密碼登入。Mail：https://mail.gmail.comDrive：https://drive.google.com3.用戶端郵件軟體設定SMTP (外寄伺服器) 伺服器：smtp.gmail.com  Port: 465IMAP (s)(imap內送伺服器)  伺服器：imap.gmail.com Port:993
+url: nan
+contact: nan
+
+
+category: 全院共用服務-網路資訊
 title: 網域名稱服務(DNS)
 context: 網域名稱服務(DNS)提供中研院所管轄之網域名稱及IP位址、字串等資料的對應；另因中研院部分研究所、中心有自行管理DNS網域名稱，故請先向各個研究所、中心的資訊室查詢確認後，再提出申請。詳細申請方式及說明請參考https://its.sinica.edu.tw/pages/1689。
 url: https://its.sinica.edu.tw/pages/1689
@@ -167,8 +174,8 @@ contact: 資訊服務處服務台 02-2789-8855
 
 
 category: 全院共用服務-網路資訊
-title: 業務用電子郵件服務
-context: 中研院業務電子郵件服務可使用Thunderbird、Windows Live Mail 2011、Microsoft Outlook、Android、MAC OSX、 iOS (iphone/ipad)等軟體來收發信件。郵件軟體設定值：    SMTP（外寄伺服器）： 伺服器為 smtp.gmail.com，使用 Port 465    IMAP（內送伺服器，支援 SSL）： 伺服器為 imap.gmail.com，使用 Port 993
+title: SMTP 主機設定（大量寄信）
+context: 若有大量寄信需求，可使用本院提供的 SMTP 主機進行郵件傳送。SMTP 設定資訊如下：- SMTP 主機：smtp.sinica.edu.tw- 連接埠（Port）：25- 加密方式：STARTTLS- 驗證方式：普通密碼- 使用者名稱：SSO 帳號（不含網域）- 密碼：SSO 密碼設定完成後，即可透過本院 SMTP 主機寄送郵件。使用 Outlook 時，需另外設定郵件帳號，並依照操作需求切換寄件伺服器。
 url: https://its.sinica.edu.tw/pages/4694
 contact: 資訊服務處服務台 02-2789-8855
 
@@ -875,7 +882,7 @@ contact: 資訊服務處服務台 02-2789-8855
 
 category: 全院共用服務
 title: ASAI服務平台
-context: AS 萬事通（測試版）AS 萬事通是一項即時 AI 問答服務，協助同仁快速查詢本院常見問題，無論是行政作業或院內智財、學術、會計、資安等相關規定，都能立即取得參考資訊。使用方式服務網址：https://asai.sinica.edu.tw > AS 萬事通 > 點選右下角icon開始使用注意事項本服務仍在測試階段，AI 的回答可能會有錯誤或不夠精確，僅供參考。若發現 AI 回答內容不符、語意不清或有錯誤，請關閉瀏覽器重新啟動。有些問題 AI 可能無法解答，這可能是因為相關資料尚未加入資料庫。若需完整資訊，請前往 資料庫頁面 (https://github.com/AS-AIGC/AS-FAQ-Bot/tree/main/data ) 查詢，或聯繫相關業務單位補充資料。
+context: AS 萬事通（測試版）AS 萬事通是一項即時 AI 問答服務，協助同仁快速查詢本院常見問題，無論是行政作業或院內智財、學術、會計、資安等相關規定，都能立即取得參考資訊。使用方式服務網址：https://asai.sinica.edu.tw > AS 萬事通注意事項本服務仍在測試階段，AI 的回答可能會有錯誤或不夠精確，僅供參考。若發現 AI 回答內容不符、語意不清或有錯誤，請關閉瀏覽器重新啟動。有些問題 AI 可能無法解答，這可能是因為相關資料尚未加入資料庫。若需完整資訊，請前往 資料庫頁面 (https://github.com/AS-AIGC/AS-FAQ-Bot/tree/main/data ) 查詢，或聯繫相關業務單位補充資料。
 url: https://its.sinica.edu.tw/pages/4667
 contact: 資訊服務處服務台 02-2789-8855
 
