@@ -120,10 +120,10 @@ app.use((req, res, next) => {
 // helmet 預設 Cross-Origin-Resource-Policy: same-origin，會讓瀏覽器以
 // ERR_BLOCKED_BY_RESPONSE.NotSameOrigin 擋掉跨源載入。
 // 故僅此檔改為 cross-origin（公開、可嵌入任何站台的 JS，無機密）；其餘資源維持 same-origin。
-// 須置於 express.static 之前，否則靜態中介軟體會先回應而不套用此標頭。
-app.get('/js/launcher.js', (req, res) => {
+// 這裡只設標頭，檔案由下方的 express.static 送出，所以必須放在它之前。
+app.use('/js/launcher.js', (req, res, next) => {
   res.set('Cross-Origin-Resource-Policy', 'cross-origin');
-  res.sendFile(path.join(__dirname, 'src', 'js', 'launcher.js'));
+  next();
 });
 
 // 瀏覽器端函式庫直接由 node_modules 提供（單一事實來源 = package.json / lockfile，
@@ -149,30 +149,23 @@ const VENDOR_LIBS = [
 // request 時才出現的靜默 404）。
 for (const file of VENDOR_LIBS) {
   if (!fs.existsSync(file)) throw new Error(`vendor lib missing: ${file}`);
-  app.get('/vendor/' + path.basename(file), (req, res) => res.sendFile(file));
+  app.use('/vendor/' + path.basename(file), express.static(file));
   // 一併 serve 同名 source map（若存在）：DevTools 會依檔內 //# sourceMappingURL 自動抓取，
   // 缺檔會在 log 留下 404。皆為公開 OSS 函式庫，無機密。
   const mapFile = file + '.map';
   if (fs.existsSync(mapFile)) {
-    app.get('/vendor/' + path.basename(mapFile), (req, res) => res.sendFile(mapFile));
+    app.use('/vendor/' + path.basename(mapFile), express.static(mapFile));
   }
 }
 
 // 提供靜態文件 (HTML, CSS)，tailwindcss
-app.use(express.static(path.join(__dirname, 'src')));
+// '/' 會送出 index.html；extensions 讓 '/widget' 對應 widget.html
+// （泡泡 widget 精簡聊天頁，由 launcher.js 以 iframe 載入；可帶 ?scope=xxx）
+app.use(express.static(path.join(__dirname, 'src'), { extensions: ['html'] }));
 // 移除 Express 預設的 X-Powered-By 標頭
 app.disable('x-powered-by');
 
 app.get('/health', (req, res) => { res.send('ok'); });
-
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'src', 'index.html'));
-});
-
-// 泡泡 widget 精簡聊天頁（由 launcher.js 以 iframe 載入；可帶 ?scope=xxx）
-app.get('/widget', (req, res) => {
-  res.sendFile(path.join(__dirname, 'src', 'widget.html'));
-});
 
 // 建立一個 limiter 實例
 const limiter = rateLimit({
