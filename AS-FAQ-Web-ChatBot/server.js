@@ -229,9 +229,8 @@ const validateInput = [
       // 移除潛在的 NoSQL 注入字元
       return validator.escape(value)
         .replace(/[\$\{\}]/g, '') // 移除 MongoDB 操作符
-        .replace(/javascript:/gi, '') // 移除 JavaScript 協議
-        .replace(/<script[^>]*>.*?<\/script>/gi, '') // 移除 script 標籤
         .trim();
+      // <script>、javascript: 等內容不在此移除，由下方 dangerousPatterns 直接拒絕
     }),
   body('chat_history')
     .optional()
@@ -276,7 +275,8 @@ app.post(['/eip/askbot', '/askbot'], validateInput, async (req, res) => { // "/e
   const normalizedScope = normalizeScope(scope);
 
   // 額外的安全檢查
-  if (!question || typeof question !== 'string') {
+  // 原始長度上限 1000，escape 後每個字元最多變 6 個字元
+  if (!question || typeof question !== 'string' || question.length > 6000) {
     return res.status(400).json({ error: '請提供有效的問題' });
   }
 
@@ -297,7 +297,7 @@ app.post(['/eip/askbot', '/askbot'], validateInput, async (req, res) => { // "/e
     /this\./i,
     /db\./i,
     /collection\./i,
-    /<script[^>]*>/i,
+    /<script/i,
     /javascript:/i,
     /on\w+\s*=/i,
     /vbscript:/i,
