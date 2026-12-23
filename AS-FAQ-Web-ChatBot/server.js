@@ -4,7 +4,6 @@ const path = require('path');
 const axios = require('axios');
 const helmet = require('helmet'); // 引入 helmet
 const { body, validationResult } = require('express-validator');
-const validator = require('validator');
 const morgan = require('morgan');
 const rfs = require('rotating-file-stream');
 const fs = require('fs');
@@ -226,11 +225,10 @@ const validateInput = [
     .matches(/^[\u4e00-\u9fff\u3400-\u4dbf\u0020-\u007e\u00a0-\u00ff\u0100-\u017f\u0180-\u024f\u1e00-\u1eff\u2000-\u206f\u2070-\u209f\u20a0-\u20cf\u2100-\u214f\u2150-\u218f\u2190-\u21ff\u2200-\u22ff\u2300-\u23ff\u2400-\u243f\u2440-\u245f\u2460-\u24ff\u2500-\u257f\u2580-\u259f\u25a0-\u25ff\u2600-\u26ff\u2700-\u27bf\u27c0-\u27ef\u27f0-\u27ff\u2800-\u28ff\u2900-\u297f\u2980-\u29ff\u2a00-\u2aff\u2b00-\u2bff\u2e80-\u2eff\u2f00-\u2fdf\u2ff0-\u2fff\u3000-\u303f\u3040-\u309f\u30a0-\u30ff\u3100-\u312f\u3130-\u318f\u3190-\u319f\u31a0-\u31bf\u31c0-\u31ef\u31f0-\u31ff\u3200-\u32ff\u3300-\u33ff\u3400-\u4dbf\u4dc0-\u4dff\u4e00-\u9fff\ua000-\ua48f\ua490-\ua4cf\ua4d0-\ua4ff\ua500-\ua63f\ua640-\ua69f\ua6a0-\ua6ff\ua700-\ua71f\ua720-\ua7ff\ua800-\ua82f\ua830-\ua83f\ua840-\ua87f\ua880-\ua8df\ua8e0-\ua8ff\ua900-\ua92f\ua930-\ua95f\ua960-\ua97f\ua980-\ua9df\ua9e0-\ua9ff\uaa00-\uaa5f\uaa60-\uaa7f\uaa80-\uaadf\uaae0-\uaaff\uab00-\uab2f\uab30-\uab6f\uab70-\uabbf\uabc0-\uabff\uac00-\ud7af\ud7b0-\ud7ff\uf900-\ufaff\ufb00-\ufb4f\ufb50-\ufdff\ufe00-\ufe0f\ufe10-\ufe1f\ufe20-\ufe2f\ufe30-\ufe4f\ufe50-\ufe6f\ufe70-\ufeff\uff00-\uffef]*$/)
     .withMessage('問題包含不允許的字元')
     .customSanitizer(value => {
-      // 移除潛在的 NoSQL 注入字元
-      return validator.escape(value)
-        .replace(/[\$\{\}]/g, '') // 移除 MongoDB 操作符
-        .trim();
-      // <script>、javascript: 等內容不在此移除，由下方 dangerousPatterns 直接拒絕
+      // 只清掉 MongoDB 操作符，不做 HTML 轉碼：轉碼會把 ' / > 變成 &#x27; 之類，
+      // 讓正常問題被下方 dangerousPatterns 誤擋，送到後端的文字也會變樣。
+      // 顯示時的 XSS 由前端的 .text() 與 DOMPurify 負責。
+      return value.replace(/[\$\{\}]/g, '').trim();
     }),
   body('chat_history')
     .optional()
@@ -275,8 +273,7 @@ app.post(['/eip/askbot', '/askbot'], validateInput, async (req, res) => { // "/e
   const normalizedScope = normalizeScope(scope);
 
   // 額外的安全檢查
-  // 原始長度上限 1000，escape 後每個字元最多變 6 個字元
-  if (!question || typeof question !== 'string' || question.length > 6000) {
+  if (!question || typeof question !== 'string' || question.length > 1000) {
     return res.status(400).json({ error: '請提供有效的問題' });
   }
 
@@ -304,7 +301,7 @@ app.post(['/eip/askbot', '/askbot'], validateInput, async (req, res) => { // "/e
     /data:/i,
     /&#/i,
     /&lt;script/i,
-    /&gt;/i
+    /<\/?[a-z][^<>]*>/i // HTML 標籤
   ];
 
   for (let pattern of dangerousPatterns) {

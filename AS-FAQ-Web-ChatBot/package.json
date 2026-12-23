@@ -18,8 +18,7 @@
         "marked": "^18.0.5",
         "morgan": "^1.10.1",
         "rotating-file-stream": "^3.2.7",
-        "telegraf": "^4.16.3",
-        "validator": "^13.15.15"
+        "telegraf": "^4.16.3"
     },
     "scripts": {
         "watch": "npx @tailwindcss/cli -i ./src/css/tailwind-input.css -o ./src/css/tailwind-output.css --watch --minify"
