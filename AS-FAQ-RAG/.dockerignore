@@ -88,5 +88,10 @@ venv/
 # VS Code
 .vscode/
 
-# GitLab
-.gitlab-ci.yml
+# Google credentials
+google-credentials.json
+
+# Runtime data (volume mounted)
+FAQ_data/
+hf_cache/
+data/

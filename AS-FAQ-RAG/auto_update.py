@@ -41,8 +41,8 @@ logger = logging.getLogger(__name__)
 # Constants
 DATA_FOLDER = "FAQ_data"
 DATA_DIR = os.path.abspath("./" + DATA_FOLDER)
-OUTPUT_FILE = os.path.abspath("./combined_context_en.csv")
-VECTOR_DB_PATH = os.path.abspath("./vector_database.bin")
+OUTPUT_FILE = os.path.abspath(os.getenv("CSV_PATH", "./combined_context_en.csv"))
+VECTOR_DB_PATH = os.path.abspath(os.getenv("VECTOR_DB_PATH", "./vector_database.bin"))
 REPO_URL = os.getenv("REPO_URL")
 
 

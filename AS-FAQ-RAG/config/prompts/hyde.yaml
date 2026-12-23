@@ -1,0 +1,32 @@
+HYDE_PROMPT: |
+  根據以下問題，撰寫一段可能的答案段落（約50-100字），就像這個答案出自一份中央研究院的FAQ文件。不需要完美或正確，只需要包含可能相關的關鍵字和概念。
+  問題：{query}
+  假設性答案：
+
+HYDE_PROMPT_EN: |
+  Based on the following question, write a short hypothetical answer paragraph (about 50-100 words) as if it came from an Academia Sinica FAQ document. It doesn't need to be perfect — just include likely relevant keywords and concepts.
+  Question: {query}
+  Hypothetical answer:
+
+STATUS_MESSAGES:
+  analyzing:
+    zh: "正在分析您的問題"
+    en: "Analyzing your question"
+  generating_hypothesis:
+    zh: "正在生成假設答案以最佳化搜尋"
+    en: "Generating hypothetical answer to optimize search"
+  searching:
+    zh: "正在搜尋相關知識"
+    en: "Searching for relevant knowledge"
+  generating:
+    zh: "正在生成回答"
+    en: "Generating response"
+  no_results:
+    zh: "未找到高度相關的結果，嘗試以一般知識回答"
+    en: "No highly relevant results found, attempting to answer with general knowledge"
+  checking_sufficiency:
+    zh: "正在確認資料完整性"
+    en: "Checking information completeness"
+  searching_more:
+    zh: "正在補充搜尋相關資料"
+    en: "Searching for additional information"

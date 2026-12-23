@@ -1,0 +1,6 @@
+# 本地開發用：掛載原始碼，支援 hot-reload
+# 使用方式：docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+services:
+  api:
+    volumes:
+      - .:/app

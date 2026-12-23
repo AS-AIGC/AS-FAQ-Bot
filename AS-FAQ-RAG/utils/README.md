@@ -44,6 +44,7 @@ Edit the `.env` file to include your API keys:
 ```env
 GOOGLE_API_KEY=your-google-api-key
 OPENAI_API_KEY=your-openai-api-key
+OPENAI_BASE_URL=  # Optional: self-hosted OpenAI-compatible endpoint (e.g. vLLM, http://host:port/v1); empty = official API
 GROQ_API_KEY=your-groq-api-key
 OLLAMA_BASE_URL=http://localhost:11434  # Default for local Ollama
 WEBUI_BASE_URL=http://localhost:8000  # Default for local Open WebUI

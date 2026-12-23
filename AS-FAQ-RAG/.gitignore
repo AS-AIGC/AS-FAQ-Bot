@@ -47,6 +47,7 @@ coverage.xml
 *.cover
 *.py,cover
 .hypothesis/
+.pytest_cache/
 
 # Translations
 *.mo
@@ -85,6 +86,11 @@ celerybeat-schedule
 
 # dotenv
 .env
+# .env 的任何衍生檔（.env.bak / .env.local / .env.20260731 …）內容與 .env 等價，
+# 含服務帳戶私鑰與各家 API 金鑰。只擋 .env 的話，一個 `git add -A` 就會把備份
+# 檔送進版控。.env.example 為刻意保留的範本，故排除在外。
+.env.*
+!.env.example
 .venv
 env/
 venv/
@@ -119,38 +125,29 @@ cython_debug/
 # Combined context file
 combined_context_en.csv
 
-# Vector database file
-vector_database.bin
+# Vector database file（含 sidecar .meta.json、備份 .prev、重建暫存 .tmp）
+vector_database.bin*
 
 # VS Code settings
 .vscode/
 
 # FAQ Data
 FAQ_data/
-utils/prompts.yaml
 
 # Hugging Face cache
 hf_cache/
 
-# 設置所有文本文件使用 LF
-* text=auto eol=lf
+# Data volume (CI/CD 持久化目錄)
+data/
 
-# 特定文件類型的設置
-*.py text eol=lf
-*.md text eol=lf
-*.yml text eol=lf
-*.yaml text eol=lf
-*.json text eol=lf
-*.txt text eol=lf
+# Claude Code settings
+.claude/
 
-# Windows 批次檔和腳本保持 CRLF
-*.bat text eol=crlf
-*.cmd text eol=crlf
+# Google credentials and service accounts
+google-credentials.json
+*-credentials.json
+service-account*.json
+*serviceaccount*.json
 
-# 二進制文件不轉換
-*.bin binary
-*.exe binary
-*.png binary
-*.jpg binary
-*.jpeg binary
-*.gif binary
+# 自訂提示詞（由 prompts.yaml.example 複製）
+config/prompts/prompts.yaml

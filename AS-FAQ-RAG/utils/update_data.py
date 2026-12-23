@@ -6,7 +6,7 @@ import subprocess
 
 # 設定資料來源目錄與輸出檔案名稱
 DATA_DIR = os.path.abspath('./FAQ_data')
-OUTPUT_FILE = os.path.abspath('./combined_context_en.csv')
+OUTPUT_FILE = os.path.abspath(os.getenv("CSV_PATH", "./combined_context_en.csv"))
 
 # 設定 logging
 logging.basicConfig(
