@@ -23,8 +23,6 @@ module.exports = {
     plugins: [
         require("daisyui"),
         // https://github.com/tailwindlabs/tailwindcss-forms
-        require('@tailwindcss/forms'),
-        // https://github.com/tailwindlabs/tailwindcss-typography
-        require("@tailwindcss/typography")
+        require('@tailwindcss/forms')
     ],
 }
