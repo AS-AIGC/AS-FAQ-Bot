@@ -1,0 +1,46 @@
+{
+  "zh-TW": {
+    "welcome": "你好！我是 AS萬事通，中央研究院 FAQ 問答機器人。\n\n我可以回答關於中研院的各類問題，包括：\n• 學術與研究資源\n• 單位資訊與聯絡方式\n• 生活設施資訊\n• 資訊及網路服務\n• 行政措施與規定\n\n支援中文與英文。",
+    "clearConfirm": "✅ 對話記錄已清除，可以開始新的對話。",
+    "processing": "⏳ 處理中...",
+    "noResponse": "抱歉，無法取得回應，請稍後再試。",
+    "unknownError": "發生未知錯誤",
+    "errorConnectionRefused": "❌ 無法連接到後端服務，請稍後再試。",
+    "errorTimeout": "❌ 請求逾時，請稍後再試。",
+    "errorInternal": "❌ 發生內部錯誤，請稍後再試。",
+    "langSwitched": "🔄 語言已切換為：中文（繁體）",
+    "langSelect": "請選擇語言：",
+    "langUnsupported": "不支援的語言。可用語言：zh-TW、en",
+
+    "telegram.startWelcome": "你好！我是 AS萬事通，中央研究院 FAQ 問答機器人。\n\n我可以回答關於中研院的各類問題，包括：\n• 學術與研究資源\n• 單位資訊與聯絡方式\n• 生活設施資訊\n• 資訊及網路服務\n• 行政措施與規定\n\n指令：\n/start - 顯示此歡迎訊息\n/help  - 使用說明\n/suggest - 預設問題\n/clear - 清除對話記錄\n/lang  - 切換語言\n\n直接傳送問題即可開始詢問！支援中文與英文。",
+    "telegram.helpMessage": "使用說明：\n\n私訊模式：\n直接輸入問題，Bot 會回答所有訊息。\n\n群組模式：\n需要 @提及 Bot 或回覆 Bot 的訊息才會回應。\n\n即時串流回應：\nBot 會即時更新訊息，顯示生成中的內容。\n\n對話記憶：\nBot 會記住最近的對話內容，可進行多輪問答。\n使用 /clear 可清除對話記憶，重新開始。\n\n預設問題：\n使用 /suggest 可查看常見問題，點擊即可直接詢問。\n\n支援語言：中文（繁體）與英文\n使用 /lang 切換語言。",
+    "telegram.langUsage": "使用方式：/lang en 或 /lang zh-TW",
+    "telegram.botStarted": "[Telegram Bot] AS萬事通 Telegram Bot 已啟動",
+    "telegram.suggestPrompt": "你可以試試以下問題，或直接輸入你的問題：",
+    "telegram.suggestQ1": "忘記員工帳號密碼去哪裡修改？",
+    "telegram.suggestQ2": "如何申請VPN？",
+    "telegram.suggestQ3": "請問有哪些學術研究計畫可以申請？"
+  },
+  "en": {
+    "welcome": "Hello! I'm AS Ask, the Academia Sinica FAQ chatbot.\n\nI can answer questions about Academia Sinica, including:\n• Academic & research resources\n• Department info & contacts\n• Campus facilities\n• IT & network services\n• Administrative policies & regulations\n\nSupports Chinese and English.",
+    "clearConfirm": "✅ Conversation history cleared. You can start a new conversation.",
+    "processing": "⏳ Processing...",
+    "noResponse": "Sorry, unable to get a response. Please try again later.",
+    "unknownError": "An unknown error occurred",
+    "errorConnectionRefused": "❌ Cannot connect to the backend service. Please try again later.",
+    "errorTimeout": "❌ Request timed out. Please try again later.",
+    "errorInternal": "❌ An internal error occurred. Please try again later.",
+    "langSwitched": "🔄 Language switched to: English",
+    "langSelect": "Select language:",
+    "langUnsupported": "Unsupported language. Available: zh-TW, en",
+
+    "telegram.startWelcome": "Hello! I'm AS Ask, the Academia Sinica FAQ chatbot.\n\nI can answer questions about Academia Sinica, including:\n• Academic & research resources\n• Department info & contacts\n• Campus facilities\n• IT & network services\n• Administrative policies & regulations\n\nCommands:\n/start - Show this welcome message\n/help  - Usage instructions\n/suggest - Suggested questions\n/clear - Clear conversation history\n/lang  - Switch language\n\nJust send your question to get started! Supports Chinese and English.",
+    "telegram.helpMessage": "Usage Instructions:\n\nDirect Message:\nJust type your question — the bot will respond to all messages.\n\nGroup Chat:\nYou need to @mention the bot or reply to the bot's message.\n\nStreaming Response:\nThe bot updates messages in real time as content is generated.\n\nConversation Memory:\nThe bot remembers recent conversation context for multi-turn Q&A.\nUse /clear to reset conversation memory.\n\nSuggested Questions:\nUse /suggest to see common questions and tap to ask.\n\nSupported languages: Chinese (Traditional) and English\nUse /lang to switch language.",
+    "telegram.langUsage": "Usage: /lang en or /lang zh-TW",
+    "telegram.botStarted": "[Telegram Bot] AS Ask Telegram Bot started",
+    "telegram.suggestPrompt": "Try one of these questions, or type your own:",
+    "telegram.suggestQ1": "Where can I reset my employee account password?",
+    "telegram.suggestQ2": "How can I apply for VPN access?",
+    "telegram.suggestQ3": "What academic research programs are available for application?"
+  }
+}

@@ -1,3 +1,73 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+
+@source "../index.html";
+@source "../widget.html";
+@source "../tos.html";
+@source "../js/**/*.js";
+@source "../img/bubble.svg";
+@source "../img/times.svg";
+
+@plugin "daisyui" {
+    themes: light --default, dark --prefersdark;
+}
+/* daisyUI 5 內建主題的按鈕／輸入框比 v4 矮、圓角比 v4 小，且按鈕多了立體陰影；
+   neutral 也從深灰變近黑（使用者泡泡用到）；這裡調回 v4 的尺寸（按鈕高 3rem）、圓角與 neutral 色，維持升級前的外觀 */
+@plugin "daisyui/theme" {
+    name: "light";
+    --color-neutral: oklch(32.18% 0.0248 255.70);
+    --color-neutral-content: oklch(89.50% 0.0116 252.10);
+    --radius-field: 0.5rem;
+    --radius-box: 1rem;
+    --radius-selector: 1rem;
+    --size-field: 0.3rem;
+    --depth: 0;
+}
+@plugin "daisyui/theme" {
+    name: "dark";
+    --color-neutral: oklch(31.38% 0.0211 254.14);
+    --color-neutral-content: oklch(74.65% 0.0216 264.44);
+    --radius-field: 0.5rem;
+    --radius-box: 1rem;
+    --radius-selector: 1rem;
+    --size-field: 0.3rem;
+    --depth: 0;
+}
+
+/* https://github.com/tailwindlabs/tailwindcss-forms */
+@plugin "@tailwindcss/forms";
+
+/* v3 相容：v4 的 border 預設色改成 currentColor、<button> 預設游標改成 default，
+   這裡照 v4 升級指南補回 v3 的行為，避免沒寫顏色的 border 變深、按鈕游標變箭頭 */
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+}
+
+/* daisyUI 5 和 v4 不同、需全站調回的元件（各頁面都會用到，所以寫在這裡而不是個別頁面的 CSS）。
+   只改變數、不直接改屬性：daisyUI 讀這些變數來算尺寸／顏色，元素上另外寫的 utility（bg-*、h-* 等）仍然優先 */
+@layer utilities {
+    /* 上面把 --size-field 調成 0.3rem 讓預設按鈕回到 3rem，但 xs/sm/lg 是同一個值乘倍數，會跟著走樣；
+       這裡把各尺寸直接釘回 v4 的高度 */
+    .btn.btn-xs { --size: 1.5rem; }
+    .btn.btn-sm { --size: 2rem; }
+    .btn.btn-lg { --size: 4rem; }
+
+    /* 泡泡圓角：v5 改吃 --radius-field（上面調成按鈕的 0.5rem），調回 v4 的 1rem */
+    .chat-bubble {
+        --radius-field: 1rem;
+    }
+    /* 使用者泡泡：v5 預設改成 base-300 淺灰，調回 v4 的 neutral 深灰底淺色字 */
+    .chat-end .chat-bubble {
+        --color-base-300: var(--color-neutral);
+        --color-base-content: var(--color-neutral-content);
+    }
+}

@@ -16,6 +16,7 @@ This project demonstrates how to create versatile FAQ chatbots using two approac
   - 前後端分離架構（RAG 方案）與獨立 webhook（Line Chatbot），提升靈活性和適應性
   - 可接入多種 AI 服務，提供更多樣化的回答
   - 使用者友善的介面設計（網頁與 Line），提升使用體驗
+  - 可選用 Agentic RAG 流程、Telegram Bot，以及可嵌入其他網站的聊天泡泡（見 [EMBED.md](AS-FAQ-Web-ChatBot/EMBED.md)）
 
 - **English**
   - Supports both Chinese and English, catering to a wider range of users
@@ -23,6 +24,7 @@ This project demonstrates how to create versatile FAQ chatbots using two approac
   - Frontend-backend separation architecture (RAG) and standalone webhook (Line Chatbot), enhancing flexibility and adaptability
   - Integrates with various AI services, providing diverse responses
   - User-friendly interface design (web and Line), improving user experience
+  - Optional Agentic RAG pipeline, Telegram Bot, and an embeddable chat bubble for other sites (see [EMBED.md](AS-FAQ-Web-ChatBot/EMBED.md))
 
 ## Installation
 

@@ -1,5 +1,5 @@
 # 使用官方 Node.js 映像檔作為基礎映像檔
-FROM node:20-alpine
+FROM node:24-alpine
 
 # 設定工作目錄
 WORKDIR /app
@@ -14,7 +14,11 @@ RUN npm install
 COPY . .
 
 # 編譯 Tailwind CSS
-RUN npx tailwindcss -i ./src/css/tailwind-input.css -o ./src/css/tailwind-output.css --minify -c tailwind.config.js
+RUN npx @tailwindcss/cli -i ./src/css/tailwind-input.css -o ./src/css/tailwind-output.css --minify
+
+# 以非 root 使用者執行（node:alpine 內建 UID 1000 的 node 使用者）
+RUN mkdir -p /app/logs && chown -R node:node /app
+USER node
 
 # 暴露應用程式埠號
 EXPOSE 3000
