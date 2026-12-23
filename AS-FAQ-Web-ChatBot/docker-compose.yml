@@ -1,13 +1,21 @@
 services:
   web:
-    build: .
+    build:
+      context: .
+    image: ${CI_REGISTRY_IMAGE:-as-faq-web-chatbot}:${IMAGE_TAG:-latest}
+    # 本地開發：docker compose up -d --build（本地 build）
+    # CI/CD：  docker compose pull && docker compose up -d（從 registry pull）
     ports:
       - "3080:3000"
     environment:
       - TZ=Asia/Taipei
-    #volumes:
-      #- .:/app
-      #- /app/node_modules
+    volumes:
+      - ./logs:/app/logs  # 持久化日誌到主機
     env_file:
       - .env
     restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"    # 單個 Docker 日誌檔最大 10MB
+        max-file: "3"      # 保留 3 個 Docker 日誌檔

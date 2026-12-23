@@ -1,0 +1,233 @@
+/* 品牌主色：#764c88（紫） */
+:root {
+    --brand: #764c88;
+    --brand-dark: #5d3a6c;
+    --brand-light: #9a6fae;
+}
+
+/* 自動偵測深色背景的按鈕樣式 */
+.button-on-dark {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    transition: background-color 0.2s;
+}
+.button-on-dark:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+.button-on-dark span {
+    color: white;
+}
+
+/* Sidebar 佈局：避免 body 出現多餘捲軸 */
+html, body {
+    height: 100%;
+}
+
+/* ===== 側邊說明欄 ===== */
+#info-pane {
+    border-color: rgba(118, 76, 136, 0.2);
+    background-image:
+        radial-gradient(circle at top left, rgba(118, 76, 136, 0.08), transparent 55%),
+        linear-gradient(180deg, rgba(118, 76, 136, 0.04), transparent 40%);
+}
+[data-theme="dark"] #info-pane {
+    border-color: rgba(154, 111, 174, 0.25);
+    background-image:
+        radial-gradient(circle at top left, rgba(154, 111, 174, 0.15), transparent 55%),
+        linear-gradient(180deg, rgba(154, 111, 174, 0.06), transparent 40%);
+}
+
+/* 章節標題帶左側色條 */
+.info-section-title {
+    position: relative;
+    padding-left: 0.75rem;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 0.02em;
+}
+.info-section-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.35em;
+    bottom: 0.35em;
+    width: 4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--brand), var(--brand-light));
+}
+[data-theme="dark"] .info-section-title {
+    color: var(--brand-light);
+}
+
+/* 說明清單項目 */
+.info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+    line-height: 1.65;
+}
+.info-list li:hover {
+    background-color: rgba(118, 76, 136, 0.06);
+}
+[data-theme="dark"] .info-list li:hover {
+    background-color: rgba(154, 111, 174, 0.1);
+}
+.info-list .bullet {
+    flex-shrink: 0;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-top: 0.55rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-light));
+    box-shadow: 0 0 0 3px rgba(118, 76, 136, 0.12);
+}
+
+/* 說明清單內的連結 */
+.info-list a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    transition: color 0.15s;
+}
+.info-list a:hover {
+    color: var(--brand-dark);
+}
+[data-theme="dark"] .info-list a {
+    color: var(--brand-light);
+}
+
+/* ===== 手機版收合按鈕 ===== */
+#info-toggle {
+    color: var(--brand);
+    transition: background-color 0.2s;
+}
+[data-theme="dark"] #info-toggle {
+    color: var(--brand-light);
+}
+#info-toggle:hover {
+    background-color: rgba(118, 76, 136, 0.08);
+}
+#info-toggle[aria-expanded="true"] #info-toggle-icon {
+    transform: rotate(90deg);
+}
+#info-toggle-icon {
+    transition: transform 0.25s ease;
+}
+
+/* ===== 聊天標題列按鈕（玻璃質感） ===== */
+#chat-header button {
+    background-color: rgba(255, 255, 255, 0.18) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: background-color 0.2s, transform 0.15s;
+}
+#chat-header button:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-1px);
+}
+#chat-header button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+#chat-header button #lang-text,
+#chat-header button #theme-icon,
+#chat-header #new-chat-btn > span {
+    color: white !important;
+}
+#chat-header {
+    box-shadow: 0 2px 8px rgba(118, 76, 136, 0.2);
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark)) !important;
+}
+
+/* ===== 預設問題按鈕 ===== */
+.question {
+    border-color: rgba(118, 76, 136, 0.4) !important;
+    color: var(--brand) !important;
+    background-color: transparent !important;
+    transition: all 0.2s;
+}
+.question:hover:not(:disabled) {
+    background-color: var(--brand) !important;
+    color: white !important;
+    border-color: var(--brand) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(118, 76, 136, 0.25);
+}
+[data-theme="dark"] .question {
+    color: var(--brand-light) !important;
+    border-color: rgba(154, 111, 174, 0.5) !important;
+}
+[data-theme="dark"] .question:hover:not(:disabled) {
+    background-color: var(--brand-light) !important;
+    color: #1a1a1a !important;
+}
+
+/* ===== 輸入框 ===== */
+#chat-input {
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+#chat-input:focus {
+    border-color: var(--brand) !important;
+    box-shadow: 0 0 0 3px rgba(118, 76, 136, 0.15);
+}
+
+/* ===== 送出按鈕 ===== */
+#chat-submit {
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark)) !important;
+    color: white !important;
+    border: none !important;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    box-shadow: 0 2px 6px rgba(118, 76, 136, 0.25);
+}
+#chat-submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(118, 76, 136, 0.35);
+}
+#chat-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* ===== 側邊欄捲軸（輕柔紫色） ===== */
+#info-pane::-webkit-scrollbar,
+#chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+#info-pane::-webkit-scrollbar-thumb,
+#chat-messages::-webkit-scrollbar-thumb {
+    background-color: rgba(118, 76, 136, 0.25);
+    border-radius: 4px;
+}
+#info-pane::-webkit-scrollbar-thumb:hover,
+#chat-messages::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(118, 76, 136, 0.45);
+}
+
+/* 深色模式：輸入區邊框調整 */
+[data-theme="dark"] #chat-input-container {
+    border-top-color: rgba(154, 111, 174, 0.25);
+}
+[data-theme="dark"] #chat-input {
+    background-color: #1f2937;
+    border-color: rgba(154, 111, 174, 0.3);
+    color: #e5e7eb;
+}
+
+/* disclaimer / terms 區塊 */
+#disclaimer, #terms {
+    max-width: 28rem;
+    line-height: 1.6;
+}
+
+/* TOS 連結 */
+#tos-link {
+    color: var(--brand);
+}
+[data-theme="dark"] #tos-link {
+    color: var(--brand-light);
+}

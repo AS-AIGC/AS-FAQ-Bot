@@ -1,13 +1,23 @@
 fastapi
 uvicorn
-google-generativeai
+google-genai
 openai
 groq
-sentence-transformers
+# sentence-transformers>=5.0 提供 encode_query/encode_document，為 EmbeddingGemma
+# 家族（含 TAIDE 微調版）套用模型自帶 prompt 所必需；E5 編碼與 reranker 評分尺度
+# 經 3.3.1 vs 5.6 實測回歸不變（RERANKER_THRESHOLD 無需重新 benchmark）。
+sentence-transformers>=5.0
+# EmbeddingGemma（gemma3 text embedding）架構支援需 transformers>=4.56。
+transformers>=4.56
+# transformers>=5 載入 EmbeddingGemma 會用到 or_mask_function/and_mask_function，需 torch>=2.6；
+# torch 為 sentence-transformers 的相依，若不顯式 pin 可能停在舊版導致 TAIDE 載入失敗。
+torch>=2.6
 faiss-cpu
-requests
+httpx
 numpy
 pandas
 schedule
 pyyaml
 dotenv
+gspread
+google-auth

@@ -25,6 +25,10 @@ jspm_packages/
 
 # dotenv environment variables file
 .env
+# .env 的任何衍生檔（.env.bak / .env.local …）內容與 .env 等價，含 Bot token 等機密；
+# 只擋 .env 的話一個 `git add -A` 就會把備份檔送進版控。.env.example 為刻意保留的範本。
+.env.*
+!.env.example
 
 # MacOS
 .DS_Store
@@ -68,3 +72,6 @@ ehthumbs.db
 *.jpg binary
 *.jpeg binary
 *.gif binary
+
+# Claude Code
+.claude/

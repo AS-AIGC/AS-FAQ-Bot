@@ -1,13 +1,24 @@
 services:
   api:
-    build: .
+    build:
+      context: .
+    image: ${IMAGE_NAME:-as-faq-rag}:${IMAGE_TAG:-latest}
+    # 本地開發：docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+    # CI/CD：  docker compose pull && docker compose up -d（從 registry pull）
     ports:
-      - "4000:8000"
+      # 容器埠跟隨 PORT（interpolation 讀 shell env > 本目錄 .env）。
+      # 與下方 environment: 的 PORT 同一個 interpolation 來源，
+      # 映射與容器內埠結構上必定同步。
+      - "4000:${PORT:-8000}"
     environment:
       - TZ=Asia/Taipei
+      # 與 ports 映射同源解出後注入容器（覆蓋 env_file 同名值），
+      # 防止映射與 uvicorn / HEALTHCHECK 不同步——請勿在此寫死數字
+      - PORT=${PORT:-8000}
     env_file:
       - .env
     volumes:
-      - .:/app
       - ./hf_cache:/app/hf_cache
+      - ./data:/app/data
+      - ./FAQ_data:/app/FAQ_data
     restart: always

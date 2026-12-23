@@ -1,0 +1,418 @@
+/* 品牌主色變數 */
+:root {
+    --brand: #764c88;
+    --brand-dark: #5d3a6c;
+    --brand-light: #a678b8;
+    --brand-lighter: #c9a5db;
+}
+
+/* 現代化樣式增強 */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "微軟正黑體", sans-serif;
+    line-height: 1.8;
+    /* 淺色底色由 tos.html 的 bg-gray-50 決定。這裡不要再設 background-color：
+       Tailwind v4 的 utility 在 @layer 裡，這支沒進 layer 的 CSS 會蓋過它 */
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(118, 76, 136, 0.07), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(166, 120, 184, 0.06), transparent 45%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* 主容器捲軸（淺色模式） */
+body::-webkit-scrollbar {
+    width: 10px;
+}
+body::-webkit-scrollbar-thumb {
+    background-color: rgba(118, 76, 136, 0.3);
+    border-radius: 5px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+body::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(118, 76, 136, 0.5);
+    background-clip: padding-box;
+}
+
+.content-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow:
+        0 1px 3px rgba(118, 76, 136, 0.06),
+        0 8px 24px rgba(118, 76, 136, 0.08);
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+/* 卡片頂部品牌色條 */
+.content-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--brand) 0%, var(--brand-light) 50%, var(--brand) 100%);
+}
+
+.content-card:hover {
+    box-shadow:
+        0 1px 3px rgba(118, 76, 136, 0.08),
+        0 12px 32px rgba(118, 76, 136, 0.12);
+}
+
+.section-title {
+    color: var(--brand);
+    position: relative;
+    padding-left: 16px;
+    letter-spacing: 0.01em;
+}
+
+.section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 24px;
+    background: linear-gradient(to bottom, var(--brand), var(--brand-light));
+    border-radius: 2px;
+}
+
+.subsection-title, .subsection-title-full {
+    display: inline-block;
+    width: 1em;
+    color: #374151;
+    font-weight: 600;
+}
+
+/* 統一 subsection-content 的縮排 */
+.subsection-content {
+    margin-bottom: 16px;
+}
+
+/* div 容器內的第一個段落使用懸掛縮排 */
+div.subsection-content > p:first-child {
+    margin-left: 3em;
+    padding-left: 1em;
+    text-indent: -1em;
+}
+
+/* 直接使用 p 標籤的 subsection-content - 懸掛縮排 */
+p.subsection-content {
+    margin-left: 3em;
+    padding-left: 1em;
+    text-indent: -1em;
+}
+
+/* 列表項目的縮排 */
+.subsection-content ol,
+.subsection-content ul {
+    margin-left: 3em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--brand);
+}
+
+h1 {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.02em;
+}
+
+.text-content {
+    color: #374151;
+    line-height: 1.9;
+}
+
+.subsection-text {
+    margin-left: 2em;
+}
+
+.subsection-text-indent {
+    margin-left: 3em;
+    padding-left: 1em;
+    text-indent: 2em;
+    margin-bottom: 16px;
+}
+
+.info-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-light) 100%);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 6px rgba(118, 76, 136, 0.25);
+    letter-spacing: 0.02em;
+}
+
+.list-item {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(118, 76, 136, 0.08);
+    transition: background-color 0.15s, padding-left 0.15s;
+    border-radius: 4px;
+}
+
+.list-item:hover {
+    background-color: rgba(118, 76, 136, 0.04);
+    padding-left: 8px;
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, #faf5fd 0%, #ffffff 100%);
+    border: 1px solid rgba(118, 76, 136, 0.15);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 10px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.contact-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(118, 76, 136, 0.12);
+    border-color: rgba(118, 76, 136, 0.3);
+}
+
+.contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    color: white;
+    border-radius: 50%;
+    margin-right: 12px;
+    box-shadow: 0 2px 4px rgba(118, 76, 136, 0.25);
+}
+
+.divider {
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--brand), transparent);
+    margin: 48px 0;
+}
+
+.lang-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    color: white !important;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 6px rgba(118, 76, 136, 0.25);
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.lang-badge:hover {
+    background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%);
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(118, 76, 136, 0.4);
+    border-bottom: none !important;
+}
+
+a {
+    color: var(--brand);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+a:hover {
+    border-bottom-color: var(--brand);
+    color: var(--brand-dark);
+}
+
+/* 回到頂部按鈕 */
+.back-to-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(118, 76, 136, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.back-to-top:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(118, 76, 136, 0.45);
+}
+
+/* 主題切換按鈕樣式 */
+#theme-toggle {
+    border: 1px solid rgba(118, 76, 136, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+#theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 1) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(118, 76, 136, 0.2);
+}
+
+/* 響應式調整 */
+@media (max-width: 768px) {
+    .content-card {
+        border-radius: 12px;
+    }
+
+    .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ===================== 深色模式 ===================== */
+[data-theme="dark"] body,
+[data-theme="dark"] {
+    background-color: #1f2937;
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(154, 111, 174, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(192, 132, 252, 0.08), transparent 45%);
+}
+
+[data-theme="dark"] body::-webkit-scrollbar-thumb {
+    background-color: rgba(166, 120, 184, 0.35);
+}
+[data-theme="dark"] body::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(166, 120, 184, 0.55);
+}
+
+[data-theme="dark"] .content-card {
+    background: #374151;
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.2),
+        0 8px 24px rgba(0, 0, 0, 0.35);
+}
+[data-theme="dark"] .content-card:hover {
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.25),
+        0 12px 32px rgba(154, 111, 174, 0.25);
+}
+
+[data-theme="dark"] .content-card::before {
+    background: linear-gradient(90deg, var(--brand-light) 0%, #c084fc 50%, var(--brand-light) 100%);
+}
+
+[data-theme="dark"] .text-content {
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .subsection-title,
+[data-theme="dark"] .subsection-title-full {
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .list-item {
+    border-bottom-color: rgba(166, 120, 184, 0.15);
+}
+
+[data-theme="dark"] .list-item:hover {
+    background-color: rgba(166, 120, 184, 0.08);
+}
+
+[data-theme="dark"] .contact-card {
+    background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+    border-color: rgba(166, 120, 184, 0.3);
+}
+
+[data-theme="dark"] .contact-card:hover {
+    border-color: rgba(166, 120, 184, 0.5);
+    box-shadow: 0 6px 16px rgba(154, 111, 174, 0.2);
+}
+
+[data-theme="dark"] .contact-card strong {
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] a {
+    color: var(--brand-light);
+}
+
+[data-theme="dark"] a:hover {
+    border-bottom-color: var(--brand-light);
+    color: var(--brand-lighter);
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4 {
+    color: #c084fc !important;
+}
+
+[data-theme="dark"] h1 {
+    background: linear-gradient(135deg, #c084fc 0%, var(--brand-lighter) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-theme="dark"] .section-title {
+    color: #c084fc !important;
+}
+
+[data-theme="dark"] .divider {
+    background: linear-gradient(to right, transparent, var(--brand-light), transparent);
+}
+
+[data-theme="dark"] #theme-toggle {
+    background-color: rgba(55, 65, 81, 0.8) !important;
+    border-color: rgba(166, 120, 184, 0.3);
+}
+
+[data-theme="dark"] #theme-toggle:hover {
+    background-color: rgba(75, 85, 99, 1) !important;
+    box-shadow: 0 6px 16px rgba(154, 111, 174, 0.25);
+}
+
+[data-theme="dark"] .lang-badge {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    color: white !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .lang-badge:hover {
+    background: linear-gradient(135deg, var(--brand-dark) 0%, #3d2649 100%);
+    color: white !important;
+    box-shadow: 0 6px 16px rgba(154, 111, 174, 0.45);
+}

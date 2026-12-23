@@ -3,111 +3,360 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AS 萬事通 使用條款</title>
+    <meta name="description" content="中央研究院資通系統使用者條款、資訊安全與隱私權政策 - Academia Sinica Information and Communication Systems Terms of Use, Information Security, and Privacy Policy">
+    <meta name="theme-color" content="#764c88">
+    <title>中央研究院資通系統－使用者條款、資訊安全與隱私權政策</title>
     <link rel="stylesheet" href="css/tailwind-output.css">
+    <link rel="stylesheet" href="css/tos.css">
     <script src="vendor/jquery.min.js"></script>
 </head>
-<body class="bg-gray-100 text-gray-900">
-    <div class="container mx-auto p-6">
-        <h1 class="text-3xl font-bold mb-6">中央研究院 AS 萬事通 使用條款</h1>
+<body class="bg-gray-50">
+    <!-- 主題切換按鈕 - 固定在頁面右上角 -->
+    <button id="theme-toggle" class="fixed top-4 right-4 z-50 bg-white hover:bg-gray-100 rounded-full p-3 shadow-lg transition-all duration-200" title="切換主題" style="background: white;">
+        <span id="theme-icon" class="text-2xl">🌙</span>
+    </button>
 
-        <h2 class="text-2xl font-semibold mb-4">一、接受條款</h2>
-        <p class="mb-4">歡迎使用中央研究院 AS 萬事通 服務（以下稱「本服務」）。使用本服務即表示您同意遵守以下使用條款。本使用條款適用於所有使用本服務的用戶。</p>
-        <p class="mb-4"><strong>年齡限制：</strong>本服務僅限18歲及以上的用戶使用。若您未滿18歲，請勿使用本服務。</p>
+    <!-- 回到頂部按鈕 -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top / 回到頂部" title="回到頂部">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
 
-        <h2 class="text-2xl font-semibold mb-4">二、服務說明</h2>
-        <p class="mb-4">本服務由中央研究院（以下簡稱：本院）提供，旨在為用戶解答與本院相關的常見問題、提供本院各項服務資訊及本院活動等，但無法處理所有問題或提供專業建議。</p>
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- 中文版 -->
+        <article id="zh-tw" class="content-card p-8 mb-8" lang="zh-TW">
+            <a href="#en" class="lang-badge" style="cursor: pointer; text-decoration: none;">🇹🇼 中文版</a>
 
-        <h2 class="text-2xl font-semibold mb-4">三、使用者行為</h2>
-        <p class="mb-4">使用本服務時，請遵守以下規則：</p>
-        <ul class="list-disc list-inside mb-4">
-            <li><strong>合法使用：</strong>不得使用本服務進行任何非法活動或違反公序良俗的行為，亦不得使用本服務傳送任何非法、騷擾、誹謗、冒犯或不雅的內容。</li>
-            <li><strong>不得散播虛假資訊：</strong>不得通過本服務散播任何虛假或不實之資訊。</li>
-            <li><strong>不得干擾服務運作：</strong>不得干擾或破壞本服務之正常運作。</li>
-            <li><strong>不得擅自修改內容：</strong>不得擅自修改或複製本服務之內容。</li>
-        </ul>
+            <h1 class="text-4xl font-bold mb-4">中央研究院資通系統－使用者條款、資訊安全與隱私權政策</h1>
 
-        <h2 class="text-2xl font-semibold mb-4">四、隱私政策</h2>
-        <p class="mb-4">本服務不主動收集用戶個人資訊。請勿在使用本服務時輸入任何個人或他人敏感資訊，如身分證號碼、信用卡資訊、醫療資料等。本服務可能使用 Google 等第三方服務。本服務在處理用戶輸入資訊的原則如下：</p>
-        <ol class="list-decimal list-inside mb-4">
-            <li>為提升服務品質，本服務不會記錄任何與用戶相關的個人資訊，僅保留問答內容作為改進參考。此問答內容可能包括由第三方服務提供給開發者的日誌資訊，如問答內容（不包含使用者資訊）和服務使用狀況統計數據。</li>
-            <li>本服務僅利用用戶輸入的資訊生成即時回應。我們採取各種技術措施以盡力保護用戶輸入的資訊，防止其被未經授權的訪問或側錄。</li>
-            <li>第三方分享：我們不會向任何第三方分享用戶輸入的資訊，亦不會向第三方分享額外的資訊。</li>
-            <li>我們不會額外向第三方服務索取其他資料。</li>
-        </ol>
-        <p class="mb-4">本院致力於保護用戶的隱私，並依據相關法規處理用戶的個人資料。請參閱本院的<a href="https://www.sinica.edu.tw/CP/377" class="text-blue-500">隱私政策</a>了解詳細資訊。</p>
+            <div class="info-badge">114年12月9日核定 (文號：1141501458)</div>
 
-        <h2 class="text-2xl font-semibold mb-4">五、智慧財產權</h2>
-        <p class="mb-4">本服務的所有內容，包括但不限於文字、圖片、程式碼等，均屬本院所有。未經許可，您不得複製、修改、散布或以其他方式使用本服務內容。</p>
+            <div class="mt-8">
+                <div class="text-content space-y-4">
+                    <p>親愛的使用者，歡迎您使用中央研究院（以下簡稱「本院」）「AS 萬事通」（以下簡稱本系統）。</p>
+                    <p>本院尊重並保護您在使用本系統時的資訊安全與隱私權，特制訂本系統使用者條款、資訊安全與隱私權政策(以下簡稱本政策)。</p>
+                    <p>為了幫助您瞭解本系統如何保護您在使用網站時各項服務的安全，及如何蒐集、處理、利用及保護您所提供的個人資料，請您仔細閱讀本政策之所有內容。</p>
+                    <p>當您開始使用本系統時，即表示您已閱讀、了解並同意接受本政策所載之使用者條款、資訊安全與隱私權相關規定。</p>
+                    <p>若您為法定未成年人，則應請您的父母或監護人閱讀、了解並同意本政策之所有內容，方得使用本系統。當您使用本系統時，即推定您的父母或監護人已閱讀、了解並同意接受本系統政策之所有內容。</p>
+                </div>
+            </div>
 
-        <h2 class="text-2xl font-semibold mb-4">六、第三方服務和組件</h2>
-        <p class="mb-4">本服務可能包含連結至第三方網站或服務。本院不對任何第三方網站或服務的內容或行為負責。此外，本服務可能使用 Google 服務，相關使用規範請參閱<a href="https://policies.google.com/terms/generative-ai/use-policy" class="text-blue-500">生成式 AI 使用限制政策</a>及<a href="https://policies.google.com/terms" class="text-blue-500">Google使用條款</a>。</p>
+            <div class="mt-10">
+                <h2 class="section-title text-2xl font-bold mb-4">一、適用範圍</h2>
+                <p class="text-content subsection-text">本政策僅適用於您使用本系統時，所涉及的使用者權利、義務，以及資訊安全相關規定、個人資料蒐集、處理、利用與保護，不適用於您經由本系統搜尋連結至其他系統或網站後，所進行之活動。</p>
+            </div>
 
-        <h2 class="text-2xl font-semibold mb-4">七、免責聲明</h2>
-        <p class="mb-4">本院致力於提供穩定、安全且持續的服務，但服務可能會有變更或中斷的情況。由於生成式AI技術的局限性，本服務可能產生錯誤回應或幻覺現象，這些回應不代表本院的意見或立場，使用者應自行驗證資訊的準確性，並在需要時諮詢專業人員以獲得具體建議。本服務的資料庫會定期更新，但更新可能不及時或涵蓋範圍不全面，可能導致不正確的回答。本院對因使用本服務所產生的任何直接或間接損失不負責。</p>
+            <div class="mt-10">
+                <h2 class="section-title text-2xl font-bold mb-4">二、使用者權利與義務</h2>
 
-        <h2 class="text-2xl font-semibold mb-4">八、變更與終止</h2>
-        <p class="mb-4">本院保留隨時變更、暫停或終止本服務的權利，而無需另行通知。</p>
+                <div class="subsection-content">
+                    <p class="text-content mb-3"><span class="subsection-title">(一)</span>您使用本系統享有以下權利：</p>
+                    <ol class="list-decimal list-inside space-y-2 ml-4 text-content">
+                        <li class="list-item">依本院規定合法存取與使用本系統的功能及資源。</li>
+                        <li class="list-item">獲得本院提供的技術支援與協助。</li>
+                        <li class="list-item">提出系統改善建議與意見。</li>
+                        <li class="list-item">享有透明的政策說明及資訊安全保障。</li>
+                        <li class="list-item">個人資料依據本政策受到保護。</li>
+                    </ol>
+                </div>
 
-        <h2 class="text-2xl font-semibold mb-4">九、條款修改</h2>
-        <p class="mb-4">本院保留隨時修改本使用條款的權利。任何修改將在本頁面更新後立即生效。使用者繼續使用本服務即表示接受修改後的條款。</p>
+                <div class="subsection-content">
+                    <p class="text-content mb-3"><span class="subsection-title">(二)</span>您使用本系統應履行以下義務：</p>
+                    <p class="text-content subsection-text-indent">
+                        使用本系統時，您須遵循中華民國「個人資料保護法」、「資通安全管理法」、「著作權法」、「臺灣學術網路管理規範」及「中央研究院資通安全管理規範實施要點」所訂之相關使用原則與規定，禁止濫用本系統。
+                    </p>
+                </div>
+            </div>
 
-        <h2 class="text-2xl font-semibold mb-4">十、適用法律</h2>
-        <p class="mb-4">本使用條款之效力、解釋及適用，應以中華民國法律為準據。凡因本使用條款所生之爭議，雙方同意以臺灣臺北地方法院為第一審管轄法院。</p>
+            <div class="mt-10">
+                <h2 class="section-title text-2xl font-bold mb-4">三、資訊安全管理與個人資料保護</h2>
 
-        <h2 class="text-2xl font-semibold mb-4">十一、聯繫方式</h2>
-        <p class="mb-4">如有任何問題，請聯繫：本院資訊服務處 <a href="mailto:its@sinica.edu.tw" class="text-blue-500">its@sinica.edu.tw</a></p>
+                <p class="text-content subsection-content"><span class="subsection-title">(一)</span>本院遵循「中央研究院資通安全管理規範實施要點」及「中央研究院個人資料保護暨安全維護規範實施要點」辦理本系統資訊安全管理與個人資料保護，包括人員管理、存取控制、網路安全、電子資料安全、資安事件應變機制及定期稽核等資安管理措施。</p>
 
-        <hr class="my-8">
+                <p class="text-content subsection-content"><span class="subsection-title">(二)</span>若您使用本系統時發現疑似資安事件，請依本政策第十條所載聯絡方式通報本院，並詳述事件發生之時間、地點、涉及系統、影響範圍及相關現象；若本院自主發現資安事件，亦得視需要請您配合調查與處理，本院將依事件嚴重性採取適當之應變措施。</p>
+            </div>
 
-        <h1 class="text-3xl font-bold mb-6">Academia Sinica "AS Ask" Terms of Use</h1>
+            <div class="mt-10">
+                <h2 class="section-title text-2xl font-bold mb-4">四、個人資料的蒐集、處理及利用方式</h2>
 
-        <h2 class="text-2xl font-semibold mb-4">1. Acceptance of Terms</h2>
-        <p class="mb-4">Welcome to the Academia Sinica "AS Ask" service (hereinafter referred to as "this service"). By using this service, you agree to comply with the following terms of use. These terms of use apply to all users of this service.</p>
-        <p class="mb-4"><strong>Age Restriction:</strong> This service is only available to users who are 18 years of age or older. If you are under 18, please do not use this service.</p>
-        
-        <h2 class="text-2xl font-semibold mb-4">2. Service Description</h2>
-        <p class="mb-4">This service is provided by Academia Sinica (hereinafter referred to as "AS"). It aims to answer common questions related to AS, provide information about AS services and activities, but cannot address all inquiries or provide professional advice.</p>
+                <p class="text-content subsection-content"><span class="subsection-title">(一)</span>單純在本系統的瀏覽及檔案下載行為，本系統僅會自動紀錄網路連線資訊，並不會另行蒐集任何有關個人的身分資料。</p>
 
-        <h2 class="text-2xl font-semibold mb-4">3. User Conduct</h2>
-        <p class="mb-4">When using this service, please adhere to the following rules:</p>
-        <ul class="list-disc list-inside mb-4">
-            <li><strong>Legal Use:</strong> Do not use this service for any illegal activities or behavior that violates public order and morality. Do not use this service to transmit any illegal, harassing, defamatory, offensive, or obscene content.</li>
-            <li><strong>No Dissemination of False Information:</strong> Do not spread any false or inaccurate information through this service.</li>
-            <li><strong>Do Not Interfere with Service Operation:</strong> Do not interfere with or disrupt the normal operation of this service.</li>
-            <li><strong>Do Not Modify Content Unauthorized:</strong> Do not unauthorizedly modify or copy the content of this service.</li>
-        </ul>
+                <p class="text-content subsection-content"><span class="subsection-title">(二)</span>本系統會自動記錄網路連線資訊，包括但不限於使用者 IP 位址、上網時間，以及在本系統內所瀏覽的網頁等資料，這些資料僅作為資訊安全、平時維運、稽核管理之特定目的用途，及供本系統管理單位作為內容與系統改進評估及服務流量與網路行為調查的總量分析，以利於提昇本系統的服務品質，並不會對個別使用者進行分析。</p>
 
-        <h2 class="text-2xl font-semibold mb-4">4. Privacy Policy</h2>
-        <p class="mb-4">This service does not actively collect personal information from users. Please do not enter any personal or sensitive information about yourself or others when using this service, such as ID numbers, credit card information, medical data, etc. This service may use third-party services such as Google. The principles for handling user input information are as follows:</p>
-        <ol class="list-decimal list-inside mb-4">
-            <li>To improve service quality, this service does not record any personal information related to users, only retaining Q&A content for reference. This Q&A content may include log information provided to developers by third-party services, such as Q&A content (excluding user information) and service usage statistics.</li>
-            <li>This service only uses the information entered by users to generate real-time responses. We take various technical measures to protect user input information and prevent unauthorized access or interception.</li>
-            <li>Third-Party Sharing: We do not share user input information with any third party, nor do we share additional information with third parties.</li>
-            <li>We do not request additional information from third-party services.</li>
-        </ol>
-        <p class="mb-4">AS is committed to protecting users' privacy and handling users' personal data in accordance with relevant regulations. Please refer to AS's <a href="https://www.sinica.edu.tw/CP/377" class="text-blue-500">Privacy Policy</a> for detailed information.</p>
+                <p class="text-content subsection-content"><span class="subsection-title">(三)</span>當您使用本系統時，您所提供之資料，本院將遵循中華民國「個人資料保護法」、「中央研究院資通安全管理規範實施要點」、「中央研究院個人資料保護暨安全維護規範實施要點」及相關法令規定，進行處理及利用。</p>
+            </div>
 
-        <h2 class="text-2xl font-semibold mb-4">5. Intellectual Property Rights</h2>
-        <p class="mb-4">All content of this service, including but not limited to text, images, and code, is owned by AS. Without permission, you may not copy, modify, distribute, or otherwise use the content of this service.</p>
+            <div class="mt-10">
+                <h2 class="section-title text-2xl font-bold mb-4">五、對外的相關連結</h2>
+                <p class="text-content subsection-text">本系統的網頁提供其他系統或網站的網路連結，您也可經由本系統所提供的連結，點選進入其他系統或網站。但該連結系統或網站不適用本政策，建議您另行詳閱該等系統或網站中的使用者條款、資訊安全與隱私權政策，以保障您的權益。</p>
+            </div>
 
-        <h2 class="text-2xl font-semibold mb-4">6. Third-Party Services and Components</h2>
-        <p class="mb-4">This service may contain links to third-party websites or services. AS is not responsible for the content or behavior of any third-party websites or services. Additionally, this service may use Google services. Please refer to the <a href="https://policies.google.com/terms/generative-ai/use-policy" class="text-blue-500">Generative AI Prohibited Use Policy</a> and <a href="https://policies.google.com/terms" class="text-blue-500">Google Terms of Service</a> for relevant usage guidelines.</p>
+            <div class="mt-10">
+                <h2 class="section-title text-2xl font-bold mb-4">六、數位存根(cookies)的使用</h2>
+                <p class="text-content subsection-text">為了提供您最佳的服務，本系統會在您使用的瀏覽器中放置並取用數位存根，若您不願接受數位存根的寫入，您可在您使用的瀏覽器功能項中設定隱私權等級為高，即可拒絕數位存根的寫入，但可能會導致本系統某些功能無法正常執行。</p>
+            </div>
 
-        <h2 class="text-2xl font-semibold mb-4">7. Disclaimer</h2>
-        <p class="mb-4">AS strives to provide a stable, secure, and continuous service, but there may be changes or interruptions. Due to the limitations of generative AI technology, this service may produce incorrect responses or hallucinations. These responses do not represent AS's opinions or positions. Users should verify the accuracy of the information and consult professionals for specific advice when needed. The database of this service is updated regularly, but updates may not be timely or comprehensive, which may lead to incorrect answers. AS is not responsible for any direct or indirect losses resulting from the use of this service.</p>
+            <div class="mt-10">
+                <h2 class="section-title text-2xl font-bold mb-4">七、個人資料當事人的權利</h2>
 
-        <h2 class="text-2xl font-semibold mb-4">8. Changes and Termination</h2>
-        <p class="mb-4">AS reserves the right to change, suspend, or terminate this service at any time without notice.</p>
+                <div class="subsection-content">
+                    <p class="text-content mb-3"><span class="subsection-title">(一)</span>依據中華民國「個人資料保護法」相關規定，您享有以下權利：</p>
+                    <ol class="list-decimal list-inside space-y-2 ml-4 text-content">
+                        <li class="list-item">查詢或請求閱覽您的個人資料。</li>
+                        <li class="list-item">請求製給資料複製本。</li>
+                        <li class="list-item">請求補充或更正資料。</li>
+                        <li class="list-item">請求停止蒐集、處理或利用。</li>
+                        <li class="list-item">請求刪除個人資料。</li>
+                    </ol>
+                </div>
 
-        <h2 class="text-2xl font-semibold mb-4">9. Modification of Terms</h2>
-        <p class="mb-4">AS reserves the right to modify these terms of use at any time. Any changes will take effect immediately upon updating this page. Continued use of this service indicates acceptance of the modified terms.</p>
+                <p class="text-content subsection-content"><span class="subsection-title">(二)</span>如欲行使上述權利，請依本政策所載聯絡方式提出申請。本院將於規定期限內回覆，惟若涉及法律限制或特殊情況，可能無法完全滿足您的要求。</p>
+            </div>
 
-        <h2 class="text-2xl font-semibold mb-4">10. Applicable Law</h2>
-        <p class="mb-4">The validity, interpretation, and application of these terms of use shall be governed by the laws of the Republic of China. Any disputes arising from these terms of use shall be subject to the jurisdiction of the Taipei District Court in Taiwan for the first instance.</p>
+            <div class="mt-10">
+                <h2 class="section-title text-2xl font-bold mb-4">八、免責聲明</h2>
 
-        <h2 class="text-2xl font-semibold mb-4">11. Contact Information</h2>
-        <p class="mb-4">If you have any questions, please contact: AS Information Services Office <a href="mailto:its@sinica.edu.tw" class="text-blue-500">its@sinica.edu.tw</a></p>
-    </div>
+                <p class="text-content subsection-content"><span class="subsection-title">(一)</span>系統可用性</p>
+                <p class="text-content subsection-text-indent">本院致力於維持本系統可用性，但不保證服務不中斷、即時或無錯誤。本院保留維護、更新或暫停服務的權利，並將盡可能事先通知。</p>
+
+                <p class="text-content subsection-content"><span class="subsection-title">(二)</span>資料正確性</p>
+                <p class="text-content subsection-text-indent">本系統努力提供正確資訊，但不保證絕對準確與完整，使用者應自行評估資訊的可靠性並承擔相應風險。</p>
+
+                <p class="text-content subsection-content"><span class="subsection-title">(三)</span>服務連結</p>
+                <p class="text-content subsection-text-indent">本系統網頁所提供的連結可能連結至其他系統或網站，本院對其內容、政策或安全性不負任何責任。</p>
+
+                <p class="text-content subsection-content"><span class="subsection-title">(四)</span>不可抗力</p>
+                <p class="text-content subsection-text-indent">因天災、戰爭、政府法令變更等不可抗力導致本系統服務中斷，本院不負賠償責任。</p>
+            </div>
+
+            <div class="mt-10">
+                <h2 class="section-title text-2xl font-bold mb-4">九、政策修訂</h2>
+                <p class="text-content subsection-text">本院得因應法規變更、技術進展或營運需求修訂本政策。修訂版本將公告於本系統中並自公告日起生效。請定期查閱，以確保知悉最新內容。</p>
+            </div>
+
+            <div class="mt-10">
+                <h2 class="section-title text-2xl font-bold mb-4">十、聯絡方式</h2>
+                <p class="text-content subsection-text mb-4">如對本政策有任何疑問或需行使權利，請透過以下方式聯繫：</p>
+
+                <div class="space-y-3">
+                    <div class="contact-card">
+                        <span class="contact-icon" aria-hidden="true">📧</span>
+                        <strong>電子郵件：</strong><a href="mailto:its@sinica.edu.tw" title="寄送電子郵件至 its@sinica.edu.tw">its@sinica.edu.tw</a>
+                    </div>
+
+                    <div class="contact-card">
+                        <span class="contact-icon" aria-hidden="true">📞</span>
+                        <strong>電話：</strong>(02) 2789-8855
+                    </div>
+
+                    <div class="contact-card">
+                        <span class="contact-icon" aria-hidden="true">🕐</span>
+                        <strong>服務時間：</strong>週一至週五 9:00-17:00（國定假日除外）
+                    </div>
+
+                    <div class="contact-card">
+                        <span class="contact-icon" aria-hidden="true">📍</span>
+                        <strong>地址：</strong>115201 臺北市南港區研究院路二段128號 中央研究院資訊服務處
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <div class="divider"></div>
+
+        <!-- 英文版 -->
+        <article id="en" class="content-card p-8" lang="en">
+            <a href="#zh-tw" class="lang-badge" style="cursor: pointer; text-decoration: none;">🇬🇧 English Version</a>
+
+            <h1 class="text-4xl font-bold mb-4">Academia Sinica AS Ask<br><span class="text-3xl">Terms of Use, Information Security, and Privacy Policy</span></h1>
+
+            <div class="info-badge">Approved on December 9, 2025 (Document No. 1141501458)</div>
+
+            <div class="mt-8">
+                <h2 class="section-title text-2xl font-bold mb-4">Preamble</h2>
+                <div class="text-content space-y-4">
+                    <p class="ml-4">Welcome to the "<strong>AS Ask</strong>" (hereinafter referred to as the <strong>"System"</strong>) operated by <strong>Academia Sinica</strong> (hereinafter referred to as the <strong>"Institute"</strong>).</p>
+                    <p class="ml-4">The Institute places the highest importance on information security and the protection of users' privacy. Accordingly, these <strong>Terms of Use, Information Security, and Privacy Policy</strong> (hereinafter referred to as this <strong>"Policy"</strong>) are hereby established to govern the use of the System.</p>
+                    <p class="ml-4">This Policy is intended to explain how the System ensures service security and how personal data provided by users is collected, processed, used, and protected. Users are advised to read this Policy carefully and in its entirety.</p>
+                    <p class="ml-4">By accessing or using the System, you acknowledge that you have read, understood, and expressly agree to be bound by all provisions of this Policy, including but not limited to the Terms of Use, information security requirements, and privacy protections contained herein.</p>
+                    <p class="ml-4">If you are a minor under applicable law, your parent(s) or legal guardian(s) must review, understand, and consent to this Policy prior to your use of the System. Your continued use of the System shall be deemed conclusive evidence that such consent has been obtained.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h2 class="text-3xl font-bold mb-2">Article I</h2>
+                <h3 class="section-title text-xl font-semibold mb-4">Scope of Application</h3>
+                <div class="text-content space-y-4">
+                    <p class="ml-4">This Policy applies exclusively to matters relating to users' rights and obligations, information security requirements, and the collection, processing, use, and protection of personal data arising from the use of the System.</p>
+                    <p class="ml-4">This Policy shall not apply to any activities conducted on external systems or websites accessed via hyperlinks provided by the System. Users are advised to review the applicable terms, information security policies, and privacy policies of such external systems or websites independently.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h2 class="text-3xl font-bold mb-2">Article II</h2>
+                <h3 class="section-title text-xl font-semibold mb-4">User Rights and Obligations</h3>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">I. User Rights</h4>
+                    <p class="text-content mb-3 ml-4">Subject to compliance with applicable laws and regulations, users of the System shall have the following rights:</p>
+                    <ol class="list-decimal list-inside space-y-2 ml-4 text-content">
+                        <li class="list-item">The right to lawfully access and use the functions and resources of the System in accordance with the Institute's regulations.</li>
+                        <li class="list-item">The right to receive reasonable technical support and assistance provided by the Institute.</li>
+                        <li class="list-item">The right to submit suggestions or feedback regarding system improvement.</li>
+                        <li class="list-item">The right to receive transparent policy disclosures and appropriate information security protections.</li>
+                        <li class="list-item">The right to have personal data protected in accordance with this Policy.</li>
+                    </ol>
+                </div>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">II. User Obligations</h4>
+                    <p class="text-content mb-3 ml-4">When using the System, users shall comply with all applicable laws and regulations of the Republic of China (Taiwan), including but not limited to:</p>
+                    <ul class="list-disc list-inside space-y-1 ml-4 text-content">
+                        <li>The <strong>Personal Data Protection Act</strong></li>
+                        <li>The <strong>Cyber Security Management Act</strong></li>
+                        <li>The <strong>Copyright Act</strong></li>
+                        <li>The <strong>Taiwan Academic Network (TANet) Management Regulations</strong></li>
+                        <li>The <strong>Academia Sinica Information Security Management Regulations Implementation Guidelines</strong></li>
+                    </ul>
+                    <p class="text-content ml-4 mt-3">Users shall not misuse the System in any manner that violates applicable laws, regulations, or institutional policies.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h2 class="text-3xl font-bold mb-2">Article III</h2>
+                <h3 class="section-title text-xl font-semibold mb-4">Information Security Management and Personal Data Protection</h3>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">I.</h4>
+                    <p class="text-content mb-4 ml-4">The Institute shall implement information security management and personal data protection measures for the System in accordance with the <strong>Academia Sinica Information Security Management Regulations Implementation Guidelines</strong> and the <strong>Academia Sinica Personal Data Protection and Security Maintenance Guidelines</strong>, including but not limited to personnel management, access control, network security, electronic data protection, cybersecurity incident response mechanisms, and periodic audits.</p>
+                </div>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">II.</h4>
+                    <p class="text-content ml-4">If a user becomes aware of any suspected information security incident while using the System, the user shall promptly notify the Institute using the contact information specified in Article X of this Policy and provide relevant details, including the time of occurrence, location, affected systems, scope of impact, and observed circumstances.</p>
+                    <p class="text-content ml-4">Where the Institute independently identifies an information security incident, it may, where necessary, request user cooperation in investigation and response. The Institute shall adopt appropriate response measures commensurate with the severity of the incident.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h2 class="text-3xl font-bold mb-2">Article IV</h2>
+                <h3 class="section-title text-xl font-semibold mb-4">Collection, Processing, and Use of Personal Data</h3>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">I.</h4>
+                    <p class="text-content mb-4 ml-4">For activities limited to browsing or file downloading within the System, the System shall only automatically record network connection information and shall not collect personal identification data.</p>
+                </div>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">II.</h4>
+                    <p class="text-content mb-4 ml-4">The System may automatically record network connection information, including but not limited to IP addresses, access times, and pages visited. Such information shall be used solely for specific purposes including information security, routine operation and maintenance, audit management, system improvement evaluation, and aggregated analysis of service traffic and network behavior, and shall not be used to identify or analyze individual users.</p>
+                </div>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">III.</h4>
+                    <p class="text-content ml-4">Any personal data provided by users in the course of using the System shall be processed and used in accordance with the <strong>Personal Data Protection Act</strong>, the <strong>Academia Sinica Information Security Management Regulations Implementation Guidelines</strong>, the <strong>Academia Sinica Personal Data Protection and Security Maintenance Guidelines</strong>, and other applicable laws and regulations.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h2 class="text-3xl font-bold mb-2">Article V</h2>
+                <h3 class="section-title text-xl font-semibold mb-4">External Links</h3>
+                <p class="text-content ml-4">The System may contain hyperlinks to external systems or websites. This Policy shall not apply to such external systems or websites. The Institute shall not be responsible for the content, policies, or security practices of such external systems or websites. Users are advised to review the relevant policies independently.</p>
+            </div>
+
+            <div class="mt-10">
+                <h2 class="text-3xl font-bold mb-2">Article VI</h2>
+                <h3 class="section-title text-xl font-semibold mb-4">Use of Cookies</h3>
+                <div class="text-content space-y-4">
+                    <p class="ml-4">In order to provide optimal services, the System may place and access cookies on users' browsers.</p>
+                    <p class="ml-4">Users may refuse the use of cookies by adjusting their browser privacy settings; however, doing so may result in certain System functions being unavailable or operating improperly.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h2 class="text-3xl font-bold mb-2">Article VII</h2>
+                <h3 class="section-title text-xl font-semibold mb-4">Rights of Personal Data Subjects</h3>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">I.</h4>
+                    <p class="text-content mb-3 ml-4">Pursuant to the <strong>Personal Data Protection Act</strong>, users, as personal data subjects, shall have the following rights:</p>
+                    <ol class="list-decimal list-inside space-y-2 ml-4 text-content">
+                        <li class="list-item">The right to inquire about or request access to their personal data.</li>
+                        <li class="list-item">The right to request copies of their personal data.</li>
+                        <li class="list-item">The right to request supplementation or correction of their personal data.</li>
+                        <li class="list-item">The right to request cessation of the collection, processing, or use of their personal data.</li>
+                        <li class="list-item">The right to request deletion of their personal data.</li>
+                    </ol>
+                </div>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">II.</h4>
+                    <p class="text-content ml-4">Requests to exercise the above rights shall be submitted in accordance with the contact information provided in this Policy. The Institute shall respond within the statutory period; however, where required by law or under special circumstances, the Institute may be unable to fully comply with such requests.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h2 class="text-3xl font-bold mb-2">Article VIII</h2>
+                <h3 class="section-title text-xl font-semibold mb-4">Disclaimer</h3>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">I. System Availability</h4>
+                    <p class="text-content mb-4 ml-4">The Institute endeavors to maintain the availability of the System but makes no representations or warranties that the System will be uninterrupted, timely, or error-free. The Institute reserves the right to perform maintenance, updates, or service suspensions and shall provide advance notice where practicable.</p>
+                </div>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">II. Accuracy of Information</h4>
+                    <p class="text-content mb-4 ml-4">While the Institute endeavors to ensure the accuracy of information provided through the System, no warranty is made as to its absolute accuracy or completeness. Users shall independently evaluate the reliability of such information and assume all associated risks.</p>
+                </div>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">III. Linked Services</h4>
+                    <p class="text-content mb-4 ml-4">The Institute shall not be liable for the content, policies, or security of external systems or websites linked through the System.</p>
+                </div>
+
+                <div class="subsection-content space-y-4">
+                    <h4 class="text-lg font-semibold mb-3 ml-4">IV. Force Majeure</h4>
+                    <p class="text-content ml-4">The Institute shall not be liable for any damages arising from service interruptions caused by force majeure events, including but not limited to natural disasters, war, or changes in laws or governmental regulations.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h2 class="text-3xl font-bold mb-2">Article IX</h2>
+                <h3 class="section-title text-xl font-semibold mb-4">Amendments to the Policy</h3>
+                <p class="text-content ml-4">The Institute reserves the right to amend this Policy in response to changes in laws and regulations, technological developments, or operational requirements. Any amended version shall be announced on the System and shall take effect from the date of announcement. Users are advised to review this Policy periodically.</p>
+            </div>
+
+            <div class="mt-10">
+                <h2 class="text-3xl font-bold mb-2">Article X</h2>
+                <h3 class="section-title text-xl font-semibold mb-4">Contact Information</h3>
+                <p class="text-content mb-4 ml-4">For inquiries regarding this Policy or requests to exercise personal data subject rights, please contact:</p>
+
+                <div class="space-y-3">
+                    <div class="contact-card">
+                        <span class="contact-icon" aria-hidden="true">📧</span>
+                        <strong>Email:</strong> <a href="mailto:its@sinica.edu.tw" title="Send email to its@sinica.edu.tw">its@sinica.edu.tw</a>
+                    </div>
+
+                    <div class="contact-card">
+                        <span class="contact-icon" aria-hidden="true">📞</span>
+                        <strong>Telephone:</strong> +886-2-2789-8855
+                    </div>
+
+                    <div class="contact-card">
+                        <span class="contact-icon" aria-hidden="true">🕐</span>
+                        <strong>Service Hours:</strong> Monday to Friday, 9:00 a.m. to 5:00 p.m. (excluding national holidays)
+                    </div>
+
+                    <div class="contact-card">
+                        <span class="contact-icon" aria-hidden="true">📍</span>
+                        <strong>Address:</strong> Information Services Office, Academia Sinica, No. 128, Section 2, Academia Road, Nangang District, Taipei City 115201, Taiwan (R.O.C.)
+                    </div>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <script src="js/tos-scripts.js"></script>
 </body>
 </html>

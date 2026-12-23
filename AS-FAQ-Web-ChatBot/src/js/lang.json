@@ -1,26 +1,68 @@
 {
-    "zh-TW": {
-        "welcome": "AS萬事通 (測試版)",
-        "ask": "問問AS萬事通吧...",
-        "submit": "送出",
-        "disclaimer": "本服務由 AI 回答，可能存在錯誤，如有疑問請洽服務台 (02)2789-8855。",
-        "terms": "使用本服務即表示您同意遵守以下使用條款：",
-        "tosLink": "使用條款",
-        "privacyLink": "個資政策",
-        "startChat": "開始聊天",
-        "error": "發生錯誤，請稍後再試: ",
-        "tooManyRequests": "🔄 請求過多，請稍後再試。"
-    },
-    "en": {
-        "welcome": "AS Ask (Beta)",
-        "ask": "Ask...",
-        "submit": "Submit",
-        "disclaimer": "This service is powered by AI and may contain errors. If you have any questions, please contact the service desk at (02)2789-8855.",
-        "terms": "By using this service, you agree to the following terms:",
-        "tosLink": "Terms of Service",
-        "privacyLink": "Privacy Policy",
-        "startChat": "Start Chat",
-        "error": "An error occurred, please try again later: ",
-        "tooManyRequests": "🔄 Too many requests, please try again later."
-    }
+  "zh-TW": {
+    "welcome": "AS萬事通 (測試版)",
+    "ask": "問問AS萬事通吧...",
+    "submit": "送出",
+    "disclaimer": "本服務由 AI 回答，可能存在錯誤，如有疑問請洽服務台 (02)2789-8855。",
+    "terms": "使用本服務即表示您同意遵守以下使用條款：",
+    "tosLink": "使用者條款、資訊安全與隱私權政策",
+    "startChat": "開始聊天",
+    "newChat": "新對話",
+    "newChatTitle": "開始新對話（會清除目前的對話紀錄）",
+    "widgetGreeting": "嗨，我是 AS 萬事通，有什麼可以幫您？",
+    "widgetDisclaimer": "AI 生成可能有誤",
+    "consentInline": "使用即同意",
+    "widgetTosLink": "使用者條款",
+    "error": "發生錯誤，請稍後再試: ",
+    "tooManyRequests": "🔄 請求過多，請稍後再試。",
+    "messageTooLong": "問題過長，請縮短至1000字元以內",
+    "invalidInput": "輸入包含不允許的內容，請重新輸入",
+    "themeLight": "淺色",
+    "themeDark": "深色",
+    "aboutTitle": "關於 AS 萬事通",
+    "capabilitiesTitle": "能做什麼",
+    "capabilities": [
+      "<strong>省時</strong>｜即時回答常見問題",
+      "<strong>省力</strong>｜提供各項服務基本資訊"
+    ],
+    "noticesTitle": "注意事項",
+    "notices": [
+      "測試階段 AI 的回答可能不夠精確",
+      "AI 無法解答時，可能是因相關資料尚未加入資料庫",
+      "如需完整資訊，請前往<a href=\"https://github.com/AS-AIGC/AS-FAQ-Bot/tree/main/data\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link link-primary mx-1\">資料庫頁面</a>查看 或聯繫相關業務單位取得"
+    ]
+  },
+  "en": {
+    "welcome": "AS Ask (Beta)",
+    "ask": "Ask...",
+    "submit": "Submit",
+    "disclaimer": "This service is powered by AI and may contain errors. If you have any questions, please contact the service desk at (02)2789-8855.",
+    "terms": "By using this service, you agree to the following terms:",
+    "tosLink": "Terms of Use, Information Security, and Privacy Policy",
+    "startChat": "Start Chat",
+    "newChat": "New Chat",
+    "newChatTitle": "Start a new conversation (clears current history)",
+    "widgetGreeting": "Hi, I'm AS Ask. How can I help you?",
+    "widgetDisclaimer": "AI-generated, may contain errors",
+    "consentInline": "By using this you agree to the",
+    "widgetTosLink": "Terms of Use",
+    "error": "An error occurred, please try again later: ",
+    "tooManyRequests": "🔄 Too many requests, please try again later.",
+    "messageTooLong": "Message too long, please limit to 1000 characters",
+    "invalidInput": "Input contains invalid content, please re-enter",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "aboutTitle": "About AS Ask",
+    "capabilitiesTitle": "Capabilities",
+    "capabilities": [
+      "<strong>Save Time</strong>｜Instant answers to common questions",
+      "<strong>Save Effort</strong>｜Basic information about available services"
+    ],
+    "noticesTitle": "Notices",
+    "notices": [
+      "During beta, AI answers may not always be precise.",
+      "If the AI cannot answer, the relevant data may not yet be in the database.",
+      "For the full dataset, please visit the <a href=\"https://github.com/AS-AIGC/AS-FAQ-Bot/tree/main/data\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link link-primary mx-1\">database page</a> or contact the relevant unit."
+    ]
+  }
 }

@@ -1,18 +1,29 @@
 {
     "devDependencies": {
-        "daisyui": "^5.7.18",
-        "jquery": "^3.6.4",
+        "@tailwindcss/cli": "^4.3.3",
+        "@tailwindcss/forms": "^0.5.11",
+        "daisyui": "^5.7.50",
         "tailwindcss": "^4.3.3"
     },
     "dependencies": {
-        "@tailwindcss/forms": "^0.5.7",
-        "axios": "^1.20.0",
+        "axios": "^1.23.0",
+        "dompurify": "^3.4.11",
         "dotenv": "^16.4.7",
         "express": "^5.2.1",
         "express-rate-limit": "^7.5.0",
-        "helmet": "^8.1.0"
+        "express-validator": "^7.2.1",
+        "helmet": "^8.1.0",
+        "https-proxy-agent": "^7.0.6",
+        "jquery": "^3.7.1",
+        "marked": "^18.0.5",
+        "morgan": "^1.10.1",
+        "rotating-file-stream": "^3.2.7",
+        "telegraf": "^4.16.3"
     },
     "scripts": {
-        "watch": "npx tailwindcss -i ./src/css/tailwind-input.css -o ./src/css/tailwind-output.css --watch --minify -c tailwind.config.js"
+        "watch": "npx @tailwindcss/cli -i ./src/css/tailwind-input.css -o ./src/css/tailwind-output.css --watch --minify"
+    },
+    "overrides": {
+        "@parcel/watcher": "^2.6.0"
     }
 }

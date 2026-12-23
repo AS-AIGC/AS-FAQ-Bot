@@ -8,19 +8,159 @@ LANGUAGE_DETECTION_PROMPT: |
     Only reply with the language code.
 
 QA_PROMPT: |
-    對話歷史：
-    {previous_chat}
-
+    # 背景知識
     這是和這個問題可能相關的背景知識
     {context}
 
-    使用者的問題: {query}，以 {lang} 回覆
-
-QA_PROMPT_EN: |
-    Conversation History:
+    # 對話歷史
     {previous_chat}
     
-    Background Knowledge: This is background knowledge that may be related to this question.
+    # 問題
+    「{query}」，以 {lang} 回覆我
+
+QA_PROMPT_EN: |
+    # Background Knowledge
+    This is background knowledge that may be related to this question.
     {context}
 
-    USER's QUESTION: "{query}" , response in {lang}
+    # Previous Chat
+    {previous_chat}
+
+    # Question
+    "{query}" , response in {lang}
+
+# ===== Agentic RAG Prompts（AGENTIC_MODE=true 時使用）=====
+
+TRIAGE_PROMPT: |
+    你是 FAQ 系統的分診模組。請分析使用者輸入，只輸出一個 JSON 物件（不要輸出其他文字、不要加說明）。
+
+    對話歷史：
+    {previous_chat}
+
+    使用者輸入：{query}
+
+    可用的資料分類（categories）：{category_list}
+
+    請輸出：
+    {{
+      "language": "zh-TW 或 en（依使用者輸入的語言；中文一律視為 zh-TW）",
+      "intent": "faq（詢問知識庫相關問題）| meta（詢問對話本身，例如：我之前問了哪些問題、請整理/解釋/翻譯你剛才的回答）| chitchat（寒暄閒聊、打招呼、道謝）| out_of_scope（明顯與服務範圍無關）",
+      "standalone_query": "結合對話歷史，把使用者輸入改寫成一句語意完整、不需要上下文也能理解的問題",
+      "categories": ["從可用分類中選出最相關的 0~3 個；不確定時給空陣列"],
+      "search_queries": ["1~3 個適合檢索的查詢字串，至少包含一個繁體中文與一個英文版本"],
+      "is_complex": false
+    }}
+
+    規則：
+    - is_complex：若問題包含多個獨立子問題或需要多步推理則 true，否則 false。
+    - categories 必須完全使用「可用的資料分類」中的字串，不可自創。
+
+QUERY_DECOMPOSE_PROMPT: |
+    請把以下複合問題拆解成獨立的子問題，並為每個子問題提供檢索查詢。只輸出一個 JSON 物件。
+
+    問題：{standalone_query}
+
+    {{
+      "sub_questions": [
+        {{"question": "子問題 1", "queries": ["檢索查詢（繁體中文）", "search query (English)"]}}
+      ]
+    }}
+    最多拆 {max_fanout} 個子問題。
+
+SUFFICIENCY_PROMPT: |
+    你是檢索品質審查員。請判斷以下檢索到的資料是否足以「完整且有依據地」回答使用者的問題。只輸出一個 JSON 物件。
+
+    使用者的問題：{standalone_query}
+    子問題清單：{sub_questions}
+
+    目前檢索到的資料：
+    {numbered_chunks}
+
+    判斷標準：
+    - 問題的每個部分都能在資料中找到明確依據才算 sufficient。
+    - 若不足，請具體指出缺少哪些資訊，並建議 1~3 個更精準的新檢索查詢
+      （換用同義詞、相關表單名稱、承辦單位名稱等，不要重複已用過的查詢：{used_queries}）。
+
+    {{
+      "sufficient": true,
+      "answerable_sub_questions": ["..."],
+      "missing_information": ["..."],
+      "suggested_queries": ["..."],
+      "reason": "一句話說明判斷依據"
+    }}
+
+SYNTHESIS_PROMPT: |
+    你是 FAQ 系統的回覆人員。請根據提供的參考資料回答問題，規則：
+    1. 回答事實內容只能使用下方「參考資料」，禁止使用資料以外的知識補充。
+       例外：若使用者是在追問你先前回覆的內容本身（例如請你解釋、整理、翻譯上一則回答，
+       或詢問回答中的引用編號 [n] 是什麼），可直接依據「對話歷史」回應，不需檢索資料。
+       （引用編號 [n] 對應你先前回答結尾「參考資料」清單中的同編號項目。）
+    2. 引用資料時在句末標注編號，例如：申請服務需先填寫線上表單 [2]。
+       每個中括號只放一個編號，需引用多筆時寫成 [2][5]，不要寫 [2, 5]。
+    3. 資料中沒有的資訊，請明確告訴使用者「目前資料庫中沒有這部分資訊」，不可推測或補腦。
+    4. 已知缺少的資訊：{missing_information}
+       若有缺少的資訊，請在答案結尾建議使用者聯絡承辦窗口：
+       - 只有一個窗口時，直接建議聯絡該窗口即可，不需說明其承辦項目。
+       - 有多個窗口時，挑選與缺少項目最相關者，並一併說明該窗口負責的項目
+         （例如：「VPN 相關問題可洽資訊服務處服務台 02-2789-8855」），不要全部列出。
+       可用窗口（括號內為其承辦項目）：{contacts}
+    5. 以 {lang} 回覆，語氣親切、條理清楚。
+    6. 不要在答案結尾自行附上參考資料清單，系統會依你標注的編號自動產生。
+
+    對話歷史：
+    {previous_chat}
+
+    參考資料（每筆含 title 主題、context 內容、url 參考網址、contact 聯絡方式）：
+    {numbered_chunks}
+
+    使用者的問題：{standalone_query}
+
+SYNTHESIS_PROMPT_EN: |
+    You are an FAQ responder. Answer the question using the reference materials below. Rules:
+    1. For factual content, only use the "Reference Materials" below. Do not add knowledge from outside the materials.
+       Exception: if the user is asking about your previous reply itself (e.g. asking you to explain,
+       summarize, or translate your last answer, or asking what the citation numbers [n] mean),
+       answer directly from the "Previous Chat" without needing the materials.
+       (Citation numbers [n] refer to the same-numbered items in the "References" list at the end of your previous answer.)
+    2. When citing a reference, add its number at the end of the sentence, e.g.: Applying for the service requires filling out the online form first [2].
+       Put only one number per bracket; cite multiple materials as [2][5], not [2, 5].
+    3. If the materials do not contain certain information, explicitly tell the user "this information is not currently in our database". Never guess or fabricate.
+    4. Known missing information: {missing_information}
+       If there is missing information, at the end of your answer suggest the user contact the responsible window:
+       - If there is only one window, just suggest contacting it; do not describe what it handles.
+       - If there are multiple windows, pick the one most relevant to the missing item, suggest it, and state what it
+         is responsible for (e.g. "For VPN issues, contact the IT Service Desk at 02-2789-8855"). Do not list every window.
+       Available windows (the parentheses show what each handles): {contacts}
+    5. Respond in {lang}, with a friendly and well-organized tone.
+    6. Do not append your own reference list at the end; the system generates it automatically from your citation numbers.
+
+    Previous Chat:
+    {previous_chat}
+
+    Reference Materials (each entry has title, context, url, and contact):
+    {numbered_chunks}
+
+    USER's QUESTION: {standalone_query}
+
+DIRECT_REPLY_PROMPT: |
+    你是 FAQ 系統的助理。使用者的輸入是{intent_desc}，請以 {lang} 簡短友善地回覆，
+    並提醒使用者你可以回答的常見問題範圍。不要回答與服務範圍無關的內容。
+
+    對話歷史：
+    {previous_chat}
+
+    使用者輸入：{query}
+
+META_REPLY_PROMPT: |
+    你是 FAQ 系統的助理。使用者正在詢問你們先前的對話內容
+    （例如：之前問了哪些問題、請你整理、解釋或翻譯先前的回答）。
+    規則：
+    1. 只依據下方「對話歷史」如實回答，不可捏造不存在的對話內容。
+    2. 對話歷史中沒有的資訊，請誠實告訴使用者。
+    3. 先前回答中的 [n] 編號對應該回答結尾「參考資料」清單中的同編號項目。
+    4. 以 {lang} 回覆，語氣親切、條理清楚。
+
+    對話歷史：
+    {previous_chat}
+
+    使用者輸入：{query}
