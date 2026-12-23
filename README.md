@@ -32,13 +32,13 @@ This project demonstrates how to create versatile FAQ chatbots using two approac
 - [AS-FAQ-RAG](AS-FAQ-RAG/README.md)  
 - [AS-FAQ-Web-ChatBot](AS-FAQ-Web-ChatBot/README.md)  
 - [AS-FAQ-Line-Chatbot](AS-FAQ-Line-Chatbot/README.md)  
-- [data](data)  
+- [data](data)（FAQ 原始資料，沒有 README）  
 
 Please refer to the README.md in the directory:  
 - [AS-FAQ-RAG](AS-FAQ-RAG/README.md)  
 - [AS-FAQ-Web-ChatBot](AS-FAQ-Web-ChatBot/README.md)  
 - [AS-FAQ-Line-Chatbot](AS-FAQ-Line-Chatbot/README.md)  
-- [data](data)  
+- [data](data) (raw FAQ data, no README)  
 
 ## Contributing
 

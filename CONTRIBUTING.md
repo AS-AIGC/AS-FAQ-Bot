@@ -20,8 +20,7 @@ Thank you for considering contributing to AS-FAQ-Bot! We welcome contributions f
 Clone the forked repository to your local machine:
 
 ```bash
-bashCopy code
-git clone https://github.com/AS-AIGC/AS-FAQ-Bot.git
+git clone https://github.com/<your-username>/AS-FAQ-Bot.git
 cd AS-FAQ-Bot
 
 ```
@@ -31,7 +30,6 @@ cd AS-FAQ-Bot
 Configure a remote to sync changes with the original repository:
 
 ```bash
-bashCopy code
 git remote add upstream https://github.com/AS-AIGC/AS-FAQ-Bot.git
 
 ```
@@ -41,25 +39,30 @@ git remote add upstream https://github.com/AS-AIGC/AS-FAQ-Bot.git
 Create a new branch to work on your changes:
 
 ```bash
-bashCopy code
 git checkout -b my-feature-branch
 
 ```
 
 ### Step 5: Install Dependencies
 
-Ensure you have all necessary dependencies installed. Follow the instructions in the `README.md` file.
+Ensure you have all necessary dependencies installed. Follow the instructions in the `README.md` of the sub-project you are changing.
 
 ### Step 6: Make Your Changes
 
-Make your changes in the new branch you created. Ensure your code adheres to the project's coding standards and passes all tests.
+Make your changes in the new branch you created. Ensure your code follows the style of the surrounding code and passes all tests. To run the back-end tests:
+
+```bash
+cd AS-FAQ-RAG
+pip install -r requirements-dev.txt
+pytest
+
+```
 
 ### Step 7: Commit Your Changes
 
 Commit your changes with a clear and descriptive commit message:
 
 ```bash
-bashCopy code
 git add .
 git commit -m "Add feature XYZ"
 
@@ -70,7 +73,6 @@ git commit -m "Add feature XYZ"
 Push your changes to your forked repository:
 
 ```bash
-bashCopy code
 git push origin my-feature-branch
 
 ```
@@ -90,7 +92,6 @@ Your pull request will be reviewed. Be prepared to make additional changes based
 - **Keep your fork up to date**: Regularly sync your fork with the upstream repository to stay updated with the latest changes.
 
 ```bash
-bashCopy code
 git fetch upstream
 git checkout main
 git merge upstream/main
@@ -98,7 +99,7 @@ git merge upstream/main
 ```
 
 - **Write Tests**: Ensure that your changes are well-tested. If you're adding a new feature, include tests that cover the new functionality.
-- **Follow the Coding Style**: Follow the project's coding style and conventions. Refer to the `.editorconfig` or any style guides provided in the repository.
+- **Follow the Coding Style**: Match the style and conventions of the surrounding code.
 
 ## Code of Conduct
 

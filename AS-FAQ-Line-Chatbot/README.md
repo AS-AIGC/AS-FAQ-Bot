@@ -67,7 +67,7 @@ Before deploying this project, configure the following environment variables:
     使用 `pip install -r requirements.txt` 安裝所需套件。
     
 3. **部署到雲端（以 Google Cloud Functions 為例）**
-    - 建立新的 Google Cloud Function，選擇相容的 Python 執行環境（如 Python 3.9）。
+    - 建立新的 Google Cloud Function，選擇相容的 Python 執行環境（如 Python 3.12）。
     - 上傳專案程式碼或在雲端編輯。
     - 在「環境變數」欄位中，填寫前述所有環境變數。
     - 將函式的入口點 (Entry Point) 設為 `linebot`。
@@ -88,7 +88,7 @@ Before deploying this project, configure the following environment variables:
     Run `pip install -r requirements.txt` to install all required packages.
     
 3. **Deploy to Cloud Platform (e.g., Google Cloud Functions)**
-    - Create a new Cloud Function in GCP with a compatible Python runtime (e.g., Python 3.9).
+    - Create a new Cloud Function in GCP with a compatible Python runtime (e.g., Python 3.12).
     - Upload the code or edit it in the cloud.
     - In the “Environment Variables” section, fill in all the variables mentioned above.
     - Set the function entry point to `linebot`.

@@ -2,6 +2,13 @@
 
 本版推出全新的「左 1/3 說明 + 右 2/3 聊天」前端佈局，取代先前「左側靜態說明 + 右下角懸浮聊天泡泡」。如果你 fork 了本專案並做過客製化，請依本指引整合。
 
+## 既有部署的升級步驟
+
+1. `.env`：對照新的 `.env.example` 補上缺少的項目。前後端用同一個 compose 啟動時，`BACKEND_URL` 要設成 `http://api:8000`。
+2. 原始碼安裝：重新執行 `npm install`（Tailwind 升到 v4，並新增數個套件）。
+3. Docker：容器改用 UID 1000 執行。Linux 上請先執行 `mkdir -p logs && sudo chown 1000:1000 logs`，再重新 build。
+4. 後端也有改動（資料夾權限、`prompts.yaml`），請見 [AS-FAQ-RAG 的 README](../AS-FAQ-RAG/README.md)。
+
 ## 主要改動
 
 - **佈局重寫**：`src/index.html` 根結構改為 `<main class="flex lg:flex-row">`，左側 `<aside id="info-pane">` 放說明、右側 `<section id="chat-pane">` 放聊天視窗。
@@ -10,6 +17,9 @@
 - **說明文字 i18n 化**：`能做什麼` / `注意事項` 等文案從 `index.html` 硬寫改為讀 `src/js/lang.json` 的新 key。
 - **新增檔案**：`src/js/info-toggle.js`（手機收合控制）。
 - **主題切換按鈕**移入聊天標題列（原本固定在右上角）。
+- **Tailwind CSS v4**：不再使用 `tailwind.config.js`，設定改寫在 `src/css/tailwind-input.css`。
+- **瀏覽器函式庫**（jQuery、Marked、DOMPurify）改由 `node_modules` 提供，刪除 `src/vendor/`。
+- **`server.js`**：新增 SSE 串流、輸入驗證、`/widget`、Telegram Bot 與可設定的 `frame-ancestors`。
 
 ## 下游客製化影響表
 
@@ -17,14 +27,13 @@
 |---------|---------|-------------|
 | 顏色 / 主題（CSS、Tailwind） | 無 | 沿用既有 color class / `#764c88` |
 | Logo / 圖片（`src/img/`） | 無 | 既有檔案路徑不變 |
-| `server.js` 修改 | 無 | 完全未動 |
-| `chatbot.js` 邏輯客製 | 極低 | 只新增 `if(el.length)` 守衛與 `data-i18n` 處理區塊，既有聊天/SSE/驗證邏輯未變 |
+| `server.js` 修改 | **高** | 大幅改寫，請以新版為準再把客製內容加回 |
+| `chatbot.js` 邏輯客製 | **高** | 改為 SSE 串流並加入 session 與驗證，請以新版為準再把客製內容加回 |
 | `index.html` 結構 / 新增區塊 | **高** | 佈局根本性改變，需按新結構重新放置 |
 | `index.html` 文案修改 | **高** | 改為讀 `lang.json`；請把客製文字改放到對應 i18n key |
 | `lang.json` 客製翻譯 | 低 | 舊 key 未改，只新增 `aboutTitle`、`capabilitiesTitle`、`capabilities`、`noticesTitle`、`notices` |
-| `tailwind.config.js` | 無 | 移除已停用的 `spacing.chat-sm` / `chat-md`（sidebar 改版後 `w-chat-*` 不再使用） |
-| `src/css/chatbot.css`、`tos.css` | 無 | 未改動 |
-| `src/css/index.css` | 低 | 只移除 `@media` container padding 規則、新增 `html, body { height: 100% }` |
+| `tailwind.config.js` | **高** | 檔案已刪除；客製的主題設定請搬到 `src/css/tailwind-input.css` |
+| `src/css/chatbot.css`、`index.css`、`tos.css` | 無 | 新增的檔案 |
 
 ## 新增的 i18n key
 
@@ -53,7 +62,7 @@ git merge origin/main      # 或 rebase，依團隊習慣
 # 3. 預期會有衝突的檔案
 #    - src/index.html
 #    - src/js/lang.json
-#    - src/css/index.css（若你改過）
+#    - server.js、src/js/chatbot.js、tailwind.config.js（若你改過）
 
 # 4. 解 index.html 衝突
 #    優先採用新版結構（sidebar layout），
@@ -65,10 +74,8 @@ git merge origin/main      # 或 rebase，依團隊習慣
 # 5. 解 lang.json 衝突
 #    新 key（aboutTitle 等）保留公版內容；你的客製 key 保留不動
 
-# 6. 重新產生 tailwind-output.css
-npm run watch
-# 或
-# （Tailwind v4 起改用 @tailwindcss/cli，且沒有 tailwind.config.js）
+# 6. 更新套件，重新產生 tailwind-output.css
+npm install
 npx @tailwindcss/cli -i ./src/css/tailwind-input.css \
                      -o ./src/css/tailwind-output.css \
                      --minify

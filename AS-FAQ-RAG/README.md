@@ -20,24 +20,29 @@ AS-FAQ-RAG is an FAQ system based on RAG (Retrieval-Augmented Generation) techno
 
 **繁體中文**  
 
-1. 下載程式碼或複製專案  
+1. 下載程式碼或複製專案：`git clone https://github.com/AS-AIGC/AS-FAQ-Bot.git && cd AS-FAQ-Bot`  
 2. 可以選擇使用原始碼安裝或是 Docker compose 的方式執行  
 
 **English**  
 
-1. Download or clone the repository  
+1. Download or clone the repository: `git clone https://github.com/AS-AIGC/AS-FAQ-Bot.git && cd AS-FAQ-Bot`  
 2. You can choose to run it via source code installation or Docker Compose  
 
 ---
 
 ### 使用原始碼安裝 | Installing with Source Code
 
+環境需求 | Prerequisites: **Python 3.10+**（Docker 映像使用 3.11 | the Docker image uses 3.11）
+
 #### 繁體中文
 
 1. 進入專案目錄
-   ```bash
-   cd AS-FAQ-RAG
-
+    
+    ```bash
+    cd AS-FAQ-RAG
+    
+    ```
+    
 2. 建立虛擬環境
     
     ```bash
@@ -60,6 +65,8 @@ AS-FAQ-RAG is an FAQ system based on RAG (Retrieval-Augmented Generation) techno
     vim .env
     
     ```
+    
+    至少要設定 `DEFAULT_LLM_PROVIDER`（要用哪個 AI 服務），以及該服務的金鑰與模型。預設的 `ollama` 需先安裝 [Ollama](https://ollama.com) 並執行 `ollama pull gemma2:2b`。
     
     `REPO_URL` 為資料彙整程式 (`update_data.py`) 使用，如果沒有要用到資料彙整的功能可以不填。
     
@@ -124,7 +131,9 @@ AS-FAQ-RAG is an FAQ system based on RAG (Retrieval-Augmented Generation) techno
     
     ```
     
-    `REPO_URL` is used by the data aggregation script (`update_data.py`). If you do not need data aggregation functionality, you can leave them empty.
+    At minimum, set `DEFAULT_LLM_PROVIDER` (which AI service to use) plus that service's API key and model. The default, `ollama`, needs [Ollama](https://ollama.com) installed and `ollama pull gemma2:2b`.
+    
+    `REPO_URL` is used by the data aggregation script (`update_data.py`). Leave it as is if you do not need data aggregation.
     
 5. Import QA data
     
@@ -161,15 +170,22 @@ AS-FAQ-RAG is an FAQ system based on RAG (Retrieval-Augmented Generation) techno
 
 ### 繁體中文
 
-1. 將 `.env.example` 檔案複製並重新命名為 `.env`，並編輯 `.env`：
+1. 進入專案目錄，將 `.env.example` 檔案複製並重新命名為 `.env`，並編輯 `.env`：
     
     ```bash
+    cd AS-FAQ-RAG
     cp .env.example .env
     vim .env
     
     ```
     
-    REPO_URL 為資料彙整程式 (`update_data.py`) 使用，如果沒有要用到資料彙整的功能可以不填。
+    至少要設定 `DEFAULT_LLM_PROVIDER`（要用哪個 AI 服務），以及該服務的金鑰與模型。預設的 `ollama` 需先安裝 [Ollama](https://ollama.com) 並執行 `ollama pull gemma2:2b`。
+    
+    > 在容器裡，`localhost` 是容器自己。Ollama 裝在同一台主機時，`OLLAMA_BASE_URL` 要改成主機位址：Docker Desktop 用 `http://host.docker.internal:11434`；Linux 用主機 IP，並以 `OLLAMA_HOST=0.0.0.0` 啟動 Ollama。
+    
+    > 建議取消 `CSV_PATH` 與 `VECTOR_DB_PATH` 的註解。這樣 QA 資料和索引會放在主機的 `data/`，重建容器時不必重新建索引。
+    
+    `REPO_URL` 為資料彙整程式 (`update_data.py`) 使用，如果沒有要用到資料彙整的功能可以不填。
     
 2. 匯入 QA 資料
     
@@ -182,6 +198,8 @@ AS-FAQ-RAG is an FAQ system based on RAG (Retrieval-Augmented Generation) techno
     cp config/prompts/prompts.yaml.example config/prompts/prompts.yaml
     
     ```
+    
+    若上一步取消了 `CSV_PATH` 的註解，CSV 要放在 `data/`：`mkdir -p data && cp combined_context_en.csv.example data/combined_context_en.csv`
 
 3. 確保 start.sh 腳本有執行權限，並建立掛載用的資料夾，把權限給容器內的使用者（UID 1000）
     
@@ -209,15 +227,22 @@ AS-FAQ-RAG is an FAQ system based on RAG (Retrieval-Augmented Generation) techno
 
 ### English
 
-1. Copy `.env.example` to `.env` and edit the `.env` file:
+1. Enter the project directory, then copy `.env.example` to `.env` and edit the `.env` file:
     
     ```bash
+    cd AS-FAQ-RAG
     cp .env.example .env
     vim .env
     
     ```
     
-    `REPO_URL` is used by the data aggregation script (`update_data.py`). If you do not need data aggregation functionality, you can leave them empty.
+    At minimum, set `DEFAULT_LLM_PROVIDER` (which AI service to use) plus that service's API key and model. The default, `ollama`, needs [Ollama](https://ollama.com) installed and `ollama pull gemma2:2b`.
+    
+    > Inside a container, `localhost` is the container itself. If Ollama runs on the same host, point `OLLAMA_BASE_URL` at the host: `http://host.docker.internal:11434` on Docker Desktop, or the host IP on Linux with Ollama started using `OLLAMA_HOST=0.0.0.0`.
+    
+    > We recommend uncommenting `CSV_PATH` and `VECTOR_DB_PATH`. The QA data and index then live in `data/` on the host, so recreating the container does not rebuild the index.
+    
+    `REPO_URL` is used by the data aggregation script (`update_data.py`). Leave it as is if you do not need data aggregation.
     
 2. Import QA data
     
@@ -230,6 +255,8 @@ AS-FAQ-RAG is an FAQ system based on RAG (Retrieval-Augmented Generation) techno
     cp config/prompts/prompts.yaml.example config/prompts/prompts.yaml
     
     ```
+    
+    If you uncommented `CSV_PATH` in the previous step, put the CSV in `data/`: `mkdir -p data && cp combined_context_en.csv.example data/combined_context_en.csv`
     
 3. Ensure the start.sh script has execution permissions, then create the mounted folders and give them to the container user (UID 1000)
     
@@ -316,7 +343,13 @@ YOUR-DIR/
     
     ```
     
-    REPO_URL 為資料彙整程式 (`update_data.py`) 使用，如果沒有要用到資料彙整的功能可以不填。
+    至少要設定 `DEFAULT_LLM_PROVIDER`（要用哪個 AI 服務），以及該服務的金鑰與模型。預設的 `ollama` 需先安裝 [Ollama](https://ollama.com) 並執行 `ollama pull gemma2:2b`。
+    
+    > 在容器裡，`localhost` 是容器自己。Ollama 裝在同一台主機時，`OLLAMA_BASE_URL` 要改成主機位址：Docker Desktop 用 `http://host.docker.internal:11434`；Linux 用主機 IP，並以 `OLLAMA_HOST=0.0.0.0` 啟動 Ollama。
+    
+    > 建議取消 `CSV_PATH` 與 `VECTOR_DB_PATH` 的註解。這樣 QA 資料和索引會放在主機的 `data/`，重建容器時不必重新建索引。
+    
+    `REPO_URL` 為資料彙整程式 (`update_data.py`) 使用，如果沒有要用到資料彙整的功能可以不填。
     
 3. 匯入 QA 資料
     
@@ -330,7 +363,9 @@ YOUR-DIR/
     
     ```
     
-4. 設定 `AS-FAQ-Web-ChatBot` 的方式請參考另一個專案。前端 `.env` 的 `BACKEND_URL` 要設成 `http://api:8000`（compose 內的服務名稱）。
+    若上一步取消了 `CSV_PATH` 的註解，CSV 要放在 `data/`：`mkdir -p data && cp combined_context_en.csv.example data/combined_context_en.csv`
+    
+4. 設定 `AS-FAQ-Web-ChatBot` 的方式請參考[它的 README](../AS-FAQ-Web-ChatBot/README.md)。前端 `.env` 的 `BACKEND_URL` 要設成 `http://api:8000`（compose 內的服務名稱）。
 5. 兩個專案都設定好後，回到第一層啟動容器：
     
     ```bash
@@ -341,9 +376,10 @@ YOUR-DIR/
     
     ```
     
-    > **需要 Proxy？** 加上 proxy override file：
+    > **需要 Proxy？** 先帶著 proxy 建立映像，再啟動：
     > ```bash
-    > sudo docker compose -f docker-compose.yml -f docker-compose.proxy.yml up -d --build
+    > sudo docker compose build --build-arg http_proxy=http://your-proxy:port --build-arg https_proxy=http://your-proxy:port
+    > sudo docker compose up -d
     > ```
     
 
@@ -404,7 +440,13 @@ YOUR-DIR/
     
     ```
     
-    `REPO_URL` is used by the data aggregation script (`update_data.py`). If you do not need data aggregation functionality, you can leave them empty.
+    At minimum, set `DEFAULT_LLM_PROVIDER` (which AI service to use) plus that service's API key and model. The default, `ollama`, needs [Ollama](https://ollama.com) installed and `ollama pull gemma2:2b`.
+    
+    > Inside a container, `localhost` is the container itself. If Ollama runs on the same host, point `OLLAMA_BASE_URL` at the host: `http://host.docker.internal:11434` on Docker Desktop, or the host IP on Linux with Ollama started using `OLLAMA_HOST=0.0.0.0`.
+    
+    > We recommend uncommenting `CSV_PATH` and `VECTOR_DB_PATH`. The QA data and index then live in `data/` on the host, so recreating the container does not rebuild the index.
+    
+    `REPO_URL` is used by the data aggregation script (`update_data.py`). Leave it as is if you do not need data aggregation.
     
 3. Import QA data
     
@@ -418,7 +460,9 @@ YOUR-DIR/
     
     ```
     
-4. For instructions on setting up `AS-FAQ-Web-ChatBot`, please refer to its own repository. Set `BACKEND_URL` in the front-end `.env` to `http://api:8000` (the service name inside compose).
+    If you uncommented `CSV_PATH` in the previous step, put the CSV in `data/`: `mkdir -p data && cp combined_context_en.csv.example data/combined_context_en.csv`
+    
+4. For instructions on setting up `AS-FAQ-Web-ChatBot`, see [its README](../AS-FAQ-Web-ChatBot/README.md). Set `BACKEND_URL` in the front-end `.env` to `http://api:8000` (the service name inside compose).
 5. Once both projects are configured, go back to the top-level directory and start the containers:
     
     ```bash
@@ -429,9 +473,10 @@ YOUR-DIR/
     
     ```
     
-    > **Need a proxy?** Use the proxy override file:
+    > **Need a proxy?** Build the images with the proxy first, then start:
     > ```bash
-    > sudo docker compose -f docker-compose.yml -f docker-compose.proxy.yml up -d --build
+    > sudo docker compose build --build-arg http_proxy=http://your-proxy:port --build-arg https_proxy=http://your-proxy:port
+    > sudo docker compose up -d
     > ```
     
 
@@ -439,6 +484,9 @@ YOUR-DIR/
 
 ### 更新 Docker compose | Updating Docker Compose
 ### 繁體中文
+
+> 從 1.3.0 或更早的版本升級時，請先完成上面「Docker compose 安裝」的第 1～3 步（新的 `.env` 項目、`prompts.yaml`、資料夾權限），否則容器會啟動失敗。
+
 1. 停止容器
     
     ```
@@ -469,6 +517,9 @@ YOUR-DIR/
     ```
 
 ### English
+
+> When upgrading from 1.3.0 or earlier, first complete steps 1–3 of "Docker Compose Installation" above (new `.env` settings, `prompts.yaml`, folder ownership). Otherwise the container fails to start.
+
 1. Stop the containers:
     
     ```
@@ -511,13 +562,16 @@ YOUR-DIR/
 
 ### 資料彙整程式
 
-單獨執行 `update_data.py` 可以將個別 CSV 翻譯並合併為 `combined_context_en.csv`：
+單獨執行 `update_data.py` 可以下載 `REPO_URL` 的 repo，並將其中的 CSV 合併為 `combined_context_en.csv`（會覆蓋現有檔案）。
+
+先在 `.env` 設定 `REPO_URL`。該 repo 的 `main` 分支要有 `data/source/*.csv`，可直接用 `https://github.com/AS-AIGC/AS-FAQ-Bot.git`。接著在 `AS-FAQ-RAG/` 目錄執行（不要 `cd utils`，否則讀不到 `.env`）：
 
 ```bash
-cd utils
-python update_data.py
+python utils/update_data.py
 
 ```
+
+完成後請依「更新資料庫」重建索引。
 
 個別 CSV 格式參考：[AS-FAQ-Bot](https://github.com/AS-AIGC/AS-FAQ-Bot/tree/main/data/source)
 
@@ -531,13 +585,16 @@ Refer to `combined_context_en.csv.example` for the QA data format. It must conta
 
 ### Data Aggregation Script
 
-You can run `update_data.py` separately to translate and merge individual CSV files into `combined_context_en.csv`:
+You can run `update_data.py` separately to download the repository in `REPO_URL` and merge its CSV files into `combined_context_en.csv` (this overwrites the existing file).
+
+Set `REPO_URL` in `.env` first. The repository's `main` branch must contain `data/source/*.csv`; you can use `https://github.com/AS-AIGC/AS-FAQ-Bot.git`. Then run it from the `AS-FAQ-RAG/` directory (not from `utils/`, or `.env` is not found):
 
 ```bash
-cd utils
-python update_data.py
+python utils/update_data.py
 
 ```
+
+Then rebuild the index as described in "Updating the Database".
 
 For individual CSV format, please refer to [AS-FAQ-Bot](https://github.com/AS-AIGC/AS-FAQ-Bot/tree/main/data/source).
 
@@ -546,6 +603,8 @@ For individual CSV format, please refer to [AS-FAQ-Bot](https://github.com/AS-AI
 ## 啟用或停用自動更新 | Enable or Disable Auto Update
 
 **繁體中文**  
+啟用後，每小時檢查一次 `REPO_URL` 的 repo，有更新就重新合併 CSV 並重建索引。需先設定 `REPO_URL`。
+
 本專案支援兩種方式控制自動更新功能：
 
 1. **啟動參數**  
@@ -561,9 +620,13 @@ For individual CSV format, please refer to [AS-FAQ-Bot](https://github.com/AS-AI
      ```
    - 若未設定參數且未設定環境變數，則預設不啟用自動更新。
 
-> 註：若同時設定參數與環境變數，**以參數為主**。
+> 註：任一種方式有啟用，就會啟用。
+
+> 註：Docker 只要在 `.env` 設定 `ENABLE_AUTO_UPDATE_ENV=1`，再執行 `sudo docker compose up -d`。原始碼安裝時 `start.sh` 不會讀 `.env`，請用上面的方式。
 
 ### English
+When enabled, the repository in `REPO_URL` is checked every hour; if it changed, the CSV files are merged again and the index is rebuilt. Set `REPO_URL` first.
+
 This project supports two ways to control the auto update feature:
 
 1. **Command-line Argument**  
@@ -579,7 +642,9 @@ This project supports two ways to control the auto update feature:
      ```
    - If neither argument nor environment variable is set, auto update is disabled by default.
 
-> Note: If both argument and environment variable are set, **the argument takes precedence**.
+> Note: Auto update is enabled if either one is set.
+
+> Note: With Docker, set `ENABLE_AUTO_UPDATE_ENV=1` in `.env` and run `sudo docker compose up -d`. With a source install, `start.sh` does not read `.env`, so use one of the ways above.
 
 ---
 
@@ -632,17 +697,49 @@ start.bat --auto-update --port=3000
 
 ### 繁體中文
 
-1. 關閉程式或容器
-2. 刪除 `vector_database.bin`
-3. 更新 `combined_context_en.csv`
-4. 再次啟動 API 程式
+**原始碼安裝**
+
+1. 關閉程式
+2. 更新 `combined_context_en.csv`
+3. 刪除 `vector_database.bin`
+4. 再次啟動 API 程式，索引會自動重建
+
+**Docker（CSV 與索引放在 `data/`）**
+
+1. 更新 `data/combined_context_en.csv`
+2. 執行：
+    ```bash
+    sudo docker compose down
+    sudo rm data/vector_database.bin
+    sudo docker compose up -d
+    ```
+
+**Docker（沒有設定 `CSV_PATH`、`VECTOR_DB_PATH`）**
+
+CSV 是包在映像裡的，更新 `combined_context_en.csv` 後要重新 build：`sudo docker compose up -d --build`
 
 ### English
 
-1. Stop the program or container
-2. Delete `vector_database.bin`
-3. Update `combined_context_en.csv`
-4. Restart the API program
+**Source install**
+
+1. Stop the program
+2. Update `combined_context_en.csv`
+3. Delete `vector_database.bin`
+4. Start the API again; the index is rebuilt automatically
+
+**Docker (CSV and index in `data/`)**
+
+1. Update `data/combined_context_en.csv`
+2. Run:
+    ```bash
+    sudo docker compose down
+    sudo rm data/vector_database.bin
+    sudo docker compose up -d
+    ```
+
+**Docker (without `CSV_PATH` and `VECTOR_DB_PATH`)**
+
+The CSV is baked into the image, so rebuild after updating `combined_context_en.csv`: `sudo docker compose up -d --build`
 
 ---
 
@@ -652,13 +749,13 @@ start.bat --auto-update --port=3000
 
 可透過 `.env` 設定 RAG 參數（如 `TOP_K_RESULTS`、`MAX_HISTORY_ROUND`）。
 
-若要修改系統使用的提示詞，請編輯 `config/prompts/prompts.yaml`（由 `prompts.yaml.example` 複製；檔案不存在時會使用程式內建的簡化版）。這個檔案包含用於不同任務的提示詞，例如回答問題、翻譯文本和檢測語言。
+若要修改系統使用的提示詞，請編輯 `config/prompts/prompts.yaml`（由 `prompts.yaml.example` 複製；檔案不存在時會使用程式內建的簡化版）。這個檔案包含用於不同任務的提示詞，例如回答問題、翻譯文本和檢測語言。Docker 部署時此檔案包在映像裡，修改後要執行 `sudo docker compose up -d --build`。
 
 ### English
 
 You can configure RAG parameters via `.env` (e.g., `TOP_K_RESULTS`, `MAX_HISTORY_ROUND`).
 
-To modify the prompts used by the system, edit `config/prompts/prompts.yaml` (copied from `prompts.yaml.example`; simplified built-in prompts are used when it is missing). This file contains the prompts used for different tasks, such as answering questions, translating text, and detecting languages.
+To modify the prompts used by the system, edit `config/prompts/prompts.yaml` (copied from `prompts.yaml.example`; simplified built-in prompts are used when it is missing). This file contains the prompts used for different tasks, such as answering questions, translating text, and detecting languages. With Docker the file is baked into the image, so run `sudo docker compose up -d --build` after editing it.
 
 ---
 
@@ -691,7 +788,7 @@ MAX_FANOUT_QUERIES=4
 MAX_CONTEXT_CHUNKS=8
 # 輔助 agent（分診/分解/充分性判斷）用的快速模型（未設定時沿用 DEFAULT_LLM_PROVIDER）
 FAST_LLM_PROVIDER=gemini
-FAST_LLM_MODEL=gemini-2.0-flash-001
+FAST_LLM_MODEL=gemini-3.5-flash-lite
 ```
 
 - 可透過 `GET /api/rag/agentic-info` 查詢目前的 Agentic RAG 設定
@@ -724,7 +821,7 @@ MAX_FANOUT_QUERIES=4
 MAX_CONTEXT_CHUNKS=8
 # Fast model for auxiliary agents (triage/decompose/sufficiency); falls back to DEFAULT_LLM_PROVIDER if unset
 FAST_LLM_PROVIDER=gemini
-FAST_LLM_MODEL=gemini-2.0-flash-001
+FAST_LLM_MODEL=gemini-3.5-flash-lite
 ```
 
 - Use `GET /api/rag/agentic-info` to inspect the current Agentic RAG configuration
@@ -742,7 +839,7 @@ FAST_LLM_MODEL=gemini-2.0-flash-001
 
 #### 記錄欄位
 
-每次查詢會記錄以下 14 個欄位：
+每次查詢會記錄以下 15 個欄位：
 - 時間戳記
 - 問題
 - 回答
@@ -757,6 +854,7 @@ FAST_LLM_MODEL=gemini-2.0-flash-001
 - Input Tokens（LLM 輸入 token 數量）
 - Output Tokens（LLM 輸出 token 數量）
 - 互動管道（web / telegram，記錄使用者透過哪個管道互動）
+- 嵌入站台（泡泡 widget 的 `data-scope`；一般網頁與 Telegram 為空白）
 
 #### 設定步驟
 
@@ -847,8 +945,8 @@ GOOGLE_SHEET_ID=你的Sheet_ID
 # CLI
 uvicorn api:app --reload --host 0.0.0.0 --port 8000
 
-# Docker
-sudo docker compose restart
+# Docker（`restart` 不會重新讀取 .env，請用 up -d | `restart` does not reload .env)
+sudo docker compose up -d
 ```
 
 ##### 10. 測試
@@ -872,7 +970,7 @@ Logs are automatically separated into monthly worksheets (sheet tabs) named `YYY
 
 #### Recorded Fields
 
-Each query records 14 fields:
+Each query records 15 fields:
 - Timestamp
 - Query
 - Answer
@@ -887,6 +985,7 @@ Each query records 14 fields:
 - Input Tokens (LLM input token count)
 - Output Tokens (LLM output token count)
 - Channel (web / telegram, records which channel the user interacted through)
+- Embedding site (`data-scope` of the chat widget; empty for the full page and Telegram)
 
 #### Setup Steps
 
@@ -977,8 +1076,8 @@ GOOGLE_SHEET_ID=your_sheet_id
 # CLI
 uvicorn api:app --reload --host 0.0.0.0 --port 8000
 
-# Docker
-sudo docker compose restart
+# Docker（`restart` 不會重新讀取 .env，請用 up -d | `restart` does not reload .env)
+sudo docker compose up -d
 ```
 
 ##### 10. Test
@@ -1022,6 +1121,14 @@ You can use Postman, curl, or similar tools to connect to the API:
 
 ```bash
 curl --location 'http://127.0.0.1:8000/ask' \
+--header 'Content-Type: application/json' \
+--data '{
+   "question": "How do I apply for a VPN?"
+}'
+
+# Streaming (SSE)
+curl --location 'http://127.0.0.1:8000/ask/stream' \
+--header 'Content-Type: application/json' \
 --data '{
    "question": "How do I apply for a VPN?"
 }'
@@ -1033,7 +1140,9 @@ curl --location 'http://127.0.0.1:8000/ask' \
 ## 預設 Port | Default Port
 
 - **使用原始碼安裝 | Installing with Source Code**: 8000
-- **Docker compose**: 4000
+- **Docker compose**: 4000（上面的範例網址請把 8000 改成 4000 | use 4000 instead of 8000 in the examples above）
+
+所有端點的說明見 [api.md](api.md) | See [api.md](api.md) for all endpoints
 
 ---
 

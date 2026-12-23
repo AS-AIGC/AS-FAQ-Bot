@@ -51,12 +51,14 @@ Below are two methods of installation: using the source code or using Docker Com
     ```bash
     npm run watch
     ```
+    這個指令會一直執行，請保持開著，另開一個終端機做後面的步驟
 
 4. 編輯 `.env.example` 文件，根據需要修改
     ```bash
     cp .env.example .env
     vim .env
     ```
+    `BACKEND_URL` 是後端 API 的位址：後端用原始碼執行時是 `http://127.0.0.1:8000`，用 Docker 執行時是 `http://127.0.0.1:4000`
 
 5. 啟動 node server
     ```bash
@@ -81,12 +83,14 @@ Below are two methods of installation: using the source code or using Docker Com
     ```bash
     npm run watch
     ```
+    This command keeps running. Leave it open and use another terminal for the next steps.
 
 4. Copy and edit `.env.example` as needed:
     ```bash
     cp .env.example .env
     vim .env
     ```
+    `BACKEND_URL` is the back-end API address: `http://127.0.0.1:8000` when it runs from source, `http://127.0.0.1:4000` when it runs in Docker.
 
 5. Start the Node server:
     ```bash
@@ -111,6 +115,7 @@ Below are two methods of installation: using the source code or using Docker Com
     cp .env.example .env
     vim .env
     ```
+    在容器裡，`127.0.0.1` 是容器自己，所以 `BACKEND_URL` 要改成主機位址：Docker Desktop 用 `http://host.docker.internal:4000`，Linux 用 `http://<主機 IP>:4000`（後端用原始碼執行時，埠是 8000）
 
 3. 建立 log 資料夾，並把權限給容器內的使用者（UID 1000）。使用 Docker Desktop（Windows / macOS）可略過
     ```bash
@@ -141,6 +146,7 @@ Below are two methods of installation: using the source code or using Docker Com
     cp .env.example .env
     vim .env
     ```
+    Inside a container, `127.0.0.1` is the container itself, so point `BACKEND_URL` at the host: `http://host.docker.internal:4000` on Docker Desktop, `http://<host IP>:4000` on Linux (port 8000 if the back end runs from source).
 
 3. Create the log folder and give it to the container user (UID 1000). Skip this on Docker Desktop (Windows / macOS):
     ```bash
@@ -213,6 +219,7 @@ YOUR-DIR/
 2. 進入專案目錄，編輯 `.env.example` 文件，根據需要修改
     
     ```bash
+    cd AS-FAQ-Web-ChatBot
     cp .env.example .env
     vim .env
     
@@ -220,17 +227,19 @@ YOUR-DIR/
     
     `BACKEND_URL` 要設成 `http://api:8000`（compose 內的服務名稱）。
     
-3. 設定 **AS-FAQ-RAG** 的部分請參考相關專案（包含建立 `data`、`hf_cache`、`FAQ_data` 資料夾與權限）
-4. 使用 Docker Compose 啟動服務
+3. 設定 **AS-FAQ-RAG** 的部分請參考[它的 README](../AS-FAQ-RAG/README.md)（包含建立 `data`、`hf_cache`、`FAQ_data` 資料夾與權限）
+4. 回到第一層目錄，使用 Docker Compose 啟動服務
     
     ```bash
+    cd ..
     docker compose up -d
     
     ```
     
-    > **需要 Proxy？** 加上 proxy override file：
+    > **需要 Proxy？** 先帶著 proxy 建立映像，再啟動：
     > ```bash
-    > docker compose -f docker-compose.yml -f docker-compose.proxy.yml up -d --build
+    > docker compose build --build-arg http_proxy=http://your-proxy:port --build-arg https_proxy=http://your-proxy:port
+    > docker compose up -d
     > ```
 
 5. 開啟瀏覽器，並輸入網址：[http://localhost:3080](http://localhost:3080/)
@@ -286,6 +295,7 @@ YOUR-DIR/
 2. Go into the project directory, copy and edit the `.env.example` file as needed:
     
     ```bash
+    cd AS-FAQ-Web-ChatBot
     cp .env.example .env
     vim .env
     
@@ -293,25 +303,48 @@ YOUR-DIR/
     
     Set `BACKEND_URL` to `http://api:8000` (the service name inside compose).
     
-3. Refer to the **AS-FAQ-RAG** project for its specific configuration, including creating the `data`, `hf_cache` and `FAQ_data` folders with the right permissions.
-4. Start the services using Docker Compose:
+3. See the [**AS-FAQ-RAG** README](../AS-FAQ-RAG/README.md) for its specific configuration, including creating the `data`, `hf_cache` and `FAQ_data` folders with the right permissions.
+4. Go back to the top-level directory and start the services using Docker Compose:
     
     ```bash
+    cd ..
     docker compose up -d
     
     ```
     
-    > **Need a proxy?** Use the proxy override file:
+    > **Need a proxy?** Build the images with the proxy first, then start:
     > ```bash
-    > docker compose -f docker-compose.yml -f docker-compose.proxy.yml up -d --build
+    > docker compose build --build-arg http_proxy=http://your-proxy:port --build-arg https_proxy=http://your-proxy:port
+    > docker compose up -d
     > ```
 
 5. Open your browser at: [http://localhost:3080](http://localhost:3080/)
 
 ---
 
+### 正式環境 / Production
+
+**繁體中文**
+
+- 在 `.env` 設定 `NODE_ENV=production`，才會送出 CSP、HSTS 等安全標頭。
+- 網站必須使用 HTTPS（例如前面放 nginx）。只用 HTTP 時，瀏覽器會把 CSS 和 JS 都改用 HTTPS 載入，畫面會壞掉（`localhost` 除外）。
+- 放在反向代理後面時，所有使用者對本服務來說是同一個 IP，會共用 `RATE_LIMIT_MAX_REQUEST` 的額度，請依流量調高。
+- 要讓其他網站嵌入聊天泡泡，請見 [EMBED.md](EMBED.md)。
+
+**English**
+
+- Set `NODE_ENV=production` in `.env`. Security headers such as CSP and HSTS are only sent in this mode.
+- The site must be served over HTTPS (for example behind nginx). Over plain HTTP, browsers upgrade the CSS and JS requests to HTTPS and the page breaks (except on `localhost`).
+- Behind a reverse proxy, all users appear to come from one IP and share the `RATE_LIMIT_MAX_REQUEST` quota, so raise it to match your traffic.
+- To embed the chat bubble in other sites, see [EMBED.md](EMBED.md).
+
+---
+
 ### 更新 Docker compose | Updating Docker Compose
 ### 繁體中文
+
+> 從 1.3.0 或更早的版本升級時，請先看 [MIGRATION.md](MIGRATION.md)。
+
 1. 停止容器
     
     ```
@@ -342,6 +375,9 @@ YOUR-DIR/
     ```
 
 ### English
+
+> When upgrading from 1.3.0 or earlier, read [MIGRATION.md](MIGRATION.md) first.
+
 1. Stop the containers:
     
     ```
@@ -433,9 +469,8 @@ TELEGRAM_BOT_TOKEN=your-telegram-bot-token
 | `/setabouttext` | 修改 Bot 簡介 |
 | `/setuserpic` | 設定 Bot 頭像 |
 | `/setcommands` | 設定 Bot 指令選單 |
-| `/setowner` | 轉移 Bot 控制權給其他管理員 |
 
-> **控制權轉移**：若需要將 Bot 移交給其他管理員，可使用 `/setowner` 指令。
+> **控制權轉移**：若需要將 Bot 移交給其他管理員，請傳送 `/mybots`、選擇 Bot，再選 Transfer Ownership。對方必須曾經和這個 Bot 互動過。
 > 轉移後原擁有者將失去管理權限，請確認後再操作。
 
 **English**
@@ -499,9 +534,8 @@ Common BotFather commands:
 | `/setabouttext` | Change the bot's about text |
 | `/setuserpic` | Set the bot's profile picture |
 | `/setcommands` | Set the bot's command menu |
-| `/setowner` | Transfer bot ownership to another admin |
 
-> **Ownership Transfer**: Use `/setowner` to transfer bot control to another administrator.
+> **Ownership Transfer**: Send `/mybots`, choose the bot, then Transfer Ownership. The new owner must have interacted with the bot at least once.
 > The original owner will lose management access after the transfer — proceed with caution.
 
 ---
@@ -510,11 +544,11 @@ Common BotFather commands:
 
 **繁體中文**
 
-將使用條款 (`tos.html`) 與個資政策 (`privacy.html`) 放在與 `index.html` 同一層目錄，或修改 `index.html` 中 `#tos-link` 的 `href` 指向現有的網頁連結。連結的語言錨點（`#zh-tw` / `#en`）由 `src/js/chatbot.js` 的 `updateLanguage` 依當前語言動態設定。
+使用條款與個資政策都在 `src/tos.html`。內容是中央研究院的版本，**自行部署時請換成您自己的條款**。若要改連到現有的網頁，請修改 `src/js/chatbot.js` 的 `updateLanguage`：連結與語言錨點（`#zh-tw` / `#en`）都在那裡設定。
 
 **English**
 
-Place the Terms of Service (`tos.html`) file in the same directory as `index.html`, or modify the `href` of `#tos-link` in `index.html` to point to an existing URL. The language anchor (`#zh-tw` / `#en`) is set dynamically by `updateLanguage` in `src/js/chatbot.js` based on the current language.
+The terms of service and privacy policy are both in `src/tos.html`. The text is Academia Sinica's, so **replace it with your own when you deploy**. To link to an existing page instead, change the `href` in `updateLanguage` in `src/js/chatbot.js`, which sets the link and its language anchor (`#zh-tw` / `#en`).
 
 
 ---
