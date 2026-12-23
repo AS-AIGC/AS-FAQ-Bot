@@ -112,7 +112,12 @@ Below are two methods of installation: using the source code or using Docker Com
     vim .env
     ```
 
-3. 使用 Docker Compose 啟動服務
+3. 建立 log 資料夾，並把權限給容器內的使用者（UID 1000）。使用 Docker Desktop（Windows / macOS）可略過
+    ```bash
+    mkdir -p logs && sudo chown 1000:1000 logs
+    ```
+
+4. 使用 Docker Compose 啟動服務
     ```bash
     docker compose up -d
     ```
@@ -122,7 +127,7 @@ Below are two methods of installation: using the source code or using Docker Com
     > docker compose -f docker-compose.yml -f docker-compose.proxy.yml up -d --build
     > ```
 
-4. 開啟瀏覽器，並輸入網址：http://localhost:3080
+5. 開啟瀏覽器，並輸入網址：http://localhost:3080
 
 **English**  
 
@@ -137,7 +142,12 @@ Below are two methods of installation: using the source code or using Docker Com
     vim .env
     ```
 
-3. Start the service with Docker Compose:
+3. Create the log folder and give it to the container user (UID 1000). Skip this on Docker Desktop (Windows / macOS):
+    ```bash
+    mkdir -p logs && sudo chown 1000:1000 logs
+    ```
+
+4. Start the service with Docker Compose:
     ```bash
     docker compose up -d
     ```
@@ -147,7 +157,7 @@ Below are two methods of installation: using the source code or using Docker Com
     > docker compose -f docker-compose.yml -f docker-compose.proxy.yml up -d --build
     > ```
 
-4. Open your browser at: http://localhost:3080
+5. Open your browser at: http://localhost:3080
 
 ---
 
@@ -183,9 +193,9 @@ YOUR-DIR/
             env_file:
             - ./AS-FAQ-RAG/.env
             volumes:
-            - ./AS-FAQ-RAG:/app
-            - ./hf_cache:/app/hf_cache
-            working_dir: /app
+            - ./AS-FAQ-RAG/hf_cache:/app/hf_cache
+            - ./AS-FAQ-RAG/data:/app/data
+            - ./AS-FAQ-RAG/FAQ_data:/app/FAQ_data
             restart: always
 
         web:
@@ -194,7 +204,6 @@ YOUR-DIR/
             - "3080:3000"
             environment:
             - TZ=Asia/Taipei
-            working_dir: /app
             env_file:
             - ./AS-FAQ-Web-ChatBot/.env
             restart: always
@@ -209,7 +218,9 @@ YOUR-DIR/
     
     ```
     
-3. 設定 **AS-FAQ-RAG** 的部分請參考相關專案
+    `BACKEND_URL` 要設成 `http://api:8000`（compose 內的服務名稱）。
+    
+3. 設定 **AS-FAQ-RAG** 的部分請參考相關專案（包含建立 `data`、`hf_cache`、`FAQ_data` 資料夾與權限）
 4. 使用 Docker Compose 啟動服務
     
     ```bash
@@ -255,9 +266,9 @@ YOUR-DIR/
             env_file:
             - ./AS-FAQ-RAG/.env
             volumes:
-            - ./AS-FAQ-RAG:/app
-            - ./hf_cache:/app/hf_cache
-            working_dir: /app
+            - ./AS-FAQ-RAG/hf_cache:/app/hf_cache
+            - ./AS-FAQ-RAG/data:/app/data
+            - ./AS-FAQ-RAG/FAQ_data:/app/FAQ_data
             restart: always
 
         web:
@@ -266,7 +277,6 @@ YOUR-DIR/
             - "3080:3000"
             environment:
             - TZ=Asia/Taipei
-            working_dir: /app
             env_file:
             - ./AS-FAQ-Web-ChatBot/.env
             restart: always
@@ -281,7 +291,9 @@ YOUR-DIR/
     
     ```
     
-3. Refer to the **AS-FAQ-RAG** project for its specific configuration.
+    Set `BACKEND_URL` to `http://api:8000` (the service name inside compose).
+    
+3. Refer to the **AS-FAQ-RAG** project for its specific configuration, including creating the `data`, `hf_cache` and `FAQ_data` folders with the right permissions.
 4. Start the services using Docker Compose:
     
     ```bash

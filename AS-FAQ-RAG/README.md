@@ -183,11 +183,15 @@ AS-FAQ-RAG is an FAQ system based on RAG (Retrieval-Augmented Generation) techno
     
     ```
 
-3. 確保 start.sh 腳本有執行權限
+3. 確保 start.sh 腳本有執行權限，並建立掛載用的資料夾，把權限給容器內的使用者（UID 1000）
     
     ```bash
     chmod +x start.sh
+    mkdir -p data hf_cache FAQ_data
+    sudo chown -R 1000:1000 data hf_cache FAQ_data
     ```
+    
+    > 使用 Docker Desktop（Windows / macOS）可略過 `chown`。沒做這步時，容器會因為寫不進 `hf_cache` 而初始化失敗。
     
 4. 啟動
     
@@ -201,7 +205,7 @@ AS-FAQ-RAG is an FAQ system based on RAG (Retrieval-Augmented Generation) techno
     > sudo docker compose -f docker-compose.yml -f docker-compose.proxy.yml up -d --build
     > ```
 
-5. 初次啟動需等待 `vector_database.bin` 建立。可用 `sudo docker compose ps` 查看容器健康狀態：`(healthy)` 表示就緒；`(unhealthy)` 表示初始化失敗（例如 gated 模型未設定 `HF_TOKEN`），可用 `sudo docker compose logs api` 查看原因（`curl http://localhost:8000/health` 只回報狀態，不含原因）。
+5. 初次啟動需等待 `vector_database.bin` 建立。可用 `sudo docker compose ps` 查看容器健康狀態：`(healthy)` 表示就緒；`(unhealthy)` 表示初始化失敗（例如 gated 模型未設定 `HF_TOKEN`），可用 `sudo docker compose logs api` 查看原因（`curl http://localhost:4000/health` 只回報狀態，不含原因）。
 
 ### English
 
@@ -227,11 +231,15 @@ AS-FAQ-RAG is an FAQ system based on RAG (Retrieval-Augmented Generation) techno
     
     ```
     
-3. Ensure the start.sh script has execution permissions
+3. Ensure the start.sh script has execution permissions, then create the mounted folders and give them to the container user (UID 1000)
     
     ```bash
     chmod +x start.sh
+    mkdir -p data hf_cache FAQ_data
+    sudo chown -R 1000:1000 data hf_cache FAQ_data
     ```
+    
+    > On Docker Desktop (Windows / macOS) you can skip `chown`. Without this step, initialization fails because the container cannot write to `hf_cache`.
     
 4. Start the service:
     
@@ -245,7 +253,7 @@ AS-FAQ-RAG is an FAQ system based on RAG (Retrieval-Augmented Generation) techno
     > sudo docker compose -f docker-compose.yml -f docker-compose.proxy.yml up -d --build
     > ```
 
-5. On first startup, wait for `vector_database.bin` to be created. Use `sudo docker compose ps` to check container health: `(healthy)` means ready; `(unhealthy)` means initialization failed (e.g. a gated model without `HF_TOKEN`) — see `sudo docker compose logs api` for the reason (`curl http://localhost:8000/health` reports only the status, not the reason).
+5. On first startup, wait for `vector_database.bin` to be created. Use `sudo docker compose ps` to check container health: `(healthy)` means ready; `(unhealthy)` means initialization failed (e.g. a gated model without `HF_TOKEN`) — see `sudo docker compose logs api` for the reason (`curl http://localhost:4000/health` reports only the status, not the reason).
 
 ---
 
@@ -322,11 +330,13 @@ YOUR-DIR/
     
     ```
     
-4. 設定 `AS-FAQ-Web-ChatBot` 的方式請參考另一個專案。
+4. 設定 `AS-FAQ-Web-ChatBot` 的方式請參考另一個專案。前端 `.env` 的 `BACKEND_URL` 要設成 `http://api:8000`（compose 內的服務名稱）。
 5. 兩個專案都設定好後，回到第一層啟動容器：
     
     ```bash
     cd ..
+    mkdir -p AS-FAQ-RAG/data AS-FAQ-RAG/hf_cache AS-FAQ-RAG/FAQ_data
+    sudo chown -R 1000:1000 AS-FAQ-RAG/data AS-FAQ-RAG/hf_cache AS-FAQ-RAG/FAQ_data
     sudo docker compose up -d --build
     
     ```
@@ -408,11 +418,13 @@ YOUR-DIR/
     
     ```
     
-4. For instructions on setting up `AS-FAQ-Web-ChatBot`, please refer to its own repository.
+4. For instructions on setting up `AS-FAQ-Web-ChatBot`, please refer to its own repository. Set `BACKEND_URL` in the front-end `.env` to `http://api:8000` (the service name inside compose).
 5. Once both projects are configured, go back to the top-level directory and start the containers:
     
     ```bash
     cd ..
+    mkdir -p AS-FAQ-RAG/data AS-FAQ-RAG/hf_cache AS-FAQ-RAG/FAQ_data
+    sudo chown -R 1000:1000 AS-FAQ-RAG/data AS-FAQ-RAG/hf_cache AS-FAQ-RAG/FAQ_data
     sudo docker compose up -d --build
     
     ```

@@ -25,6 +25,10 @@ const accessLogStream = rfs.createStream('access.log', {
   compress: 'gzip' // 壓縮舊日誌節省空間
   // 不設定 maxFiles，永久保留所有日誌
 });
+// logs 目錄寫不進去（例如掛載的資料夾權限不符）時只記警告，不讓整個服務當掉
+accessLogStream.on('error', (err) => {
+  console.error('Cannot write access log:', err.message);
+});
 
 // 使用 morgan 記錄所有請求到檔案（nginx combined 格式）
 app.use(morgan('combined', { stream: accessLogStream }));
