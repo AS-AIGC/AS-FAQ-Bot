@@ -190,21 +190,24 @@ function initTelegramBot(backendUrl) {
   }
 
   // ── Commands ─────────────────────────────────────────────────────────────
+  // Every handler must return (or await) its Telegram API promise so that errors
+  // reach bot.catch. A detached rejection (user blocked the bot, expired button)
+  // ends the whole Node process by default, and the web chat stops with it.
 
   bot.start((ctx) => {
     ensureLang(ctx);
-    ctx.reply(t(historyManager, ctx.chat.id, 'startWelcome'));
+    return ctx.reply(t(historyManager, ctx.chat.id, 'startWelcome'));
   });
 
   bot.help((ctx) => {
     ensureLang(ctx);
-    ctx.reply(t(historyManager, ctx.chat.id, 'helpMessage'));
+    return ctx.reply(t(historyManager, ctx.chat.id, 'helpMessage'));
   });
 
   bot.command('clear', (ctx) => {
     ensureLang(ctx);
     historyManager.clearHistory(ctx.chat.id);
-    ctx.reply(t(historyManager, ctx.chat.id, 'clearConfirm'));
+    return ctx.reply(t(historyManager, ctx.chat.id, 'clearConfirm'));
   });
 
   bot.command('lang', (ctx) => {
@@ -226,7 +229,7 @@ function initTelegramBot(backendUrl) {
     }
 
     historyManager.setLang(chatId, arg);
-    ctx.reply(t(historyManager, chatId, 'langSwitched'));
+    return ctx.reply(t(historyManager, chatId, 'langSwitched'));
   });
 
   bot.action(/^lang:(.+)$/, (ctx) => {
@@ -238,14 +241,17 @@ function initTelegramBot(backendUrl) {
     }
 
     historyManager.setLang(chatId, lang);
-    ctx.answerCbQuery();
-    ctx.editMessageText(t(historyManager, chatId, 'langSwitched'));
+    // Sent together: an expired button fails answerCbQuery, but the message must still update
+    return Promise.all([
+      ctx.answerCbQuery(),
+      ctx.editMessageText(t(historyManager, chatId, 'langSwitched')),
+    ]);
   });
 
   bot.command('suggest', (ctx) => {
     ensureLang(ctx);
     const chatId = ctx.chat.id;
-    ctx.reply(
+    return ctx.reply(
       t(historyManager, chatId, 'suggestPrompt'),
       Markup.inlineKeyboard([
         [Markup.button.callback(t(historyManager, chatId, 'suggestQ1'), 'suggest:1')],
